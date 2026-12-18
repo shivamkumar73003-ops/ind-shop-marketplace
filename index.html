@@ -1,1 +1,369 @@
 
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>IND SHOP - India's Marketplace</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5f9;color:#172554;
+}
+header{
+ background:#172554;color:white;padding:17px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+}
+.logo{font-size:23px;font-weight:bold}
+header small{font-size:11px;color:#bfdbfe}
+.container{max-width:520px;margin:30px auto;padding:15px}
+.card{
+ background:white;border-radius:16px;padding:22px;
+ box-shadow:0 5px 20px #0000000d;
+ margin-bottom:18px;
+}
+h2{margin-top:0}
+input,select{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #cbd5e1;border-radius:9px;
+ font-size:15px;background:white;
+}
+button{
+ border:0;border-radius:9px;padding:13px 17px;
+ background:#2563eb;color:white;font-size:15px;
+ font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.5}
+.full{width:100%;margin-top:10px}
+.secondary{background:#e2e8f0;color:#172554}
+.green{background:#059669}
+.danger{background:#dc2626}
+.hidden{display:none!important}
+.center{text-align:center}
+.muted{color:#64748b;font-size:13px}
+.message{
+ padding:12px;border-radius:9px;
+ margin:12px 0;font-size:14px;
+ background:#eff6ff;color:#1d4ed8;
+}
+.menu{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-top:18px;
+}
+.menu div{
+ padding:18px 10px;border:1px solid #e2e8f0;
+ border-radius:12px;text-align:center;background:#f8fafc;
+}
+.menu strong{display:block;margin-top:8px}
+footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">🛍️ IND SHOP</div>
+  <small>India's Multi-Vendor Marketplace</small>
+ </div>
+ <span>🇮🇳</span>
+</header>
+
+<main class="container">
+
+<!-- WELCOME -->
+<section id="welcome" class="card center">
+ <h2>Welcome to IND SHOP</h2>
+ <p>एक ही जगह पर पूरी ऑनलाइन Shopping</p>
+ <button class="full" onclick="showPage('login')">Login करें</button>
+ <button class="full green" onclick="showPage('register')">नया Customer Account बनाएँ</button>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="card hidden">
+ <h2 class="center">Login</h2>
+ <p class="muted center">अपने अकाउंट से Login करें</p>
+
+ <label>Email Address</label>
+ <input id="loginEmail" type="email" placeholder="अपना Email लिखें">
+
+ <label>Password</label>
+ <input id="loginPassword" type="password" placeholder="Password लिखें">
+
+ <button class="full" id="loginBtn" onclick="loginUser()">Login करें</button>
+ <button class="full secondary" onclick="resetPassword()">Password भूल गए?</button>
+ <p class="center muted">नया अकाउंट बनाना है?</p>
+ <button class="full green" onclick="showPage('register')">Customer Registration</button>
+ <button class="full secondary" onclick="showPage('welcome')">वापस जाएँ</button>
+ <div id="loginMessage"></div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="card hidden">
+ <h2 class="center">Customer Registration</h2>
+
+ <input id="regName" placeholder="पूरा नाम">
+ <input id="regEmail" type="email" placeholder="Email Address">
+ <input id="regPhone" type="tel" placeholder="Mobile Number">
+ <input id="regPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)">
+
+ <button class="full green" id="registerBtn" onclick="registerUser()">Account बनाएँ</button>
+ <button class="full secondary" onclick="showPage('login')">पहले से अकाउंट है? Login</button>
+ <div id="registerMessage"></div>
+</section>
+
+<!-- CUSTOMER -->
+<section id="customer" class="card hidden">
+ <h2>🛍️ Customer Dashboard</h2>
+ <p id="customerName"></p>
+ <div class="menu">
+  <div>🔎<strong>Products</strong><small>जल्द उपलब्ध</small></div>
+  <div>🛒<strong>My Cart</strong><small>जल्द उपलब्ध</small></div>
+  <div>❤️<strong>Wishlist</strong><small>जल्द उपलब्ध</small></div>
+  <div>📦<strong>My Orders</strong><small>जल्द उपलब्ध</small></div>
+ </div>
+ <button class="full danger" onclick="logoutUser()">Logout</button>
+</section>
+
+<!-- SELLER -->
+<section id="seller" class="card hidden">
+ <h2>🏪 Seller Dashboard</h2>
+ <p id="sellerName"></p>
+ <div class="menu">
+  <div>📦<strong>My Products</strong></div>
+  <div>🧾<strong>Seller Orders</strong></div>
+  <div>💰<strong>My Earnings</strong></div>
+  <div>📊<strong>Sales Reports</strong></div>
+ </div>
+ <p class="muted">Seller की सुविधाएँ Admin Approval और अगले चरण के बाद चालू होंगी।</p>
+ <button class="full danger" onclick="logoutUser()">Logout</button>
+</section>
+
+<!-- DELIVERY -->
+<section id="delivery" class="card hidden">
+ <h2>🛵 Delivery Dashboard</h2>
+ <p id="deliveryName"></p>
+ <div class="menu">
+  <div>📦<strong>Assigned Orders</strong></div>
+  <div>🚚<strong>My Deliveries</strong></div>
+  <div>💰<strong>Earnings</strong></div>
+  <div>📋<strong>History</strong></div>
+ </div>
+ <p class="muted">Delivery सुविधाएँ अगले चरण में चालू होंगी।</p>
+ <button class="full danger" onclick="logoutUser()">Logout</button>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="card hidden">
+ <h2>👑 Super Admin Dashboard</h2>
+ <p id="adminName"></p>
+ <div class="menu">
+  <div>👥<strong>Customers</strong></div>
+  <div>🏪<strong>Sellers</strong></div>
+  <div>🛵<strong>Delivery Partners</strong></div>
+  <div>📦<strong>All Orders</strong></div>
+  <div>🛍️<strong>Products</strong></div>
+  <div>💳<strong>Payments</strong></div>
+  <div>📊<strong>Reports</strong></div>
+  <div>⚙️<strong>Settings</strong></div>
+ </div>
+ <p class="muted">Admin Management सुविधाएँ अगले चरणों में जोड़ी जाएँगी।</p>
+ <button class="full danger" onclick="logoutUser()">Logout</button>
+</section>
+
+</main>
+
+<footer>© 2026 IND SHOP | India's Marketplace</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,signInWithEmailAndPassword,
+ createUserWithEmailAndPassword,signOut,sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+ getFirestore,doc,setDoc,getDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDN797kli-TQpJfY6_vjZZJbwyyoF2ZMN0",
+ authDomain: "ind-shop-marketplace.firebaseapp.com",
+ projectId: "ind-shop-marketplace",
+ storageBucket: "ind-shop-marketplace.firebasestorage.app",
+ messagingSenderId: "759612763792",
+ appId: "1:759612763792:web:dc16e8acee3e2191227215"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const pages=[
+ "welcome","login","register",
+ "customer","seller","delivery","admin"
+];
+
+window.showPage=function(id){
+ pages.forEach(p=>{
+  document.getElementById(p).classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
+};
+
+function message(id,text){
+ document.getElementById(id).innerHTML=
+ `<div class="message">${text}</div>`;
+}
+
+function errorText(error){
+ const errors={
+  "auth/invalid-email":"Email सही नहीं है।",
+  "auth/user-not-found":"यह अकाउंट नहीं मिला।",
+  "auth/wrong-password":"Password गलत है।",
+  "auth/invalid-credential":"Email या Password गलत है।",
+  "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
+  "auth/weak-password":"Password कम से कम 6 अक्षर का रखें।",
+  "auth/network-request-failed":"Internet Connection चेक करें।",
+  "permission-denied":"Database Permission नहीं मिली।"
+ };
+ return errors[error.code]||error.message||"कुछ गड़बड़ हुई।";
+}
+
+window.registerUser=async function(){
+ const name=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const phone=document.getElementById("regPhone").value.trim();
+ const password=document.getElementById("regPassword").value;
+
+ if(!name||!email||!phone||!password){
+  message("registerMessage","सभी जानकारी भरें।");return;
+ }
+ if(password.length<6){
+  message("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");return;
+ }
+
+ const btn=document.getElementById("registerBtn");
+ btn.disabled=true;
+
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",result.user.uid),{
+   name:name,
+   email:email,
+   phone:phone,
+   role:"customer",
+   createdAt:serverTimestamp()
+  });
+  message("registerMessage","Account बन गया! आपका Dashboard खुल रहा है।");
+  await openDashboard(result.user);
+ }catch(e){
+  message("registerMessage",errorText(e));
+  if(auth.currentUser){
+   await signOut(auth);
+  }
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+window.loginUser=async function(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+
+ if(!email||!password){
+  message("loginMessage","Email और Password दोनों भरें।");return;
+ }
+
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;
+
+ try{
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  await openDashboard(result.user);
+ }catch(e){
+  message("loginMessage",errorText(e));
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+async function openDashboard(user){
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+
+  if(!snap.exists()){
+   await signOut(auth);
+   showPage("login");
+   message("loginMessage","आपकी Profile नहीं मिली। Admin से संपर्क करें।");
+   return;
+  }
+
+  const data=snap.data();
+  const role=data.role;
+
+  pages.forEach(p=>{
+   document.getElementById(p).classList.add("hidden");
+  });
+
+  if(role==="admin"){
+   document.getElementById("adminName").textContent="स्वागत है, "+(data.name||user.email);
+   showPage("admin");
+  }else if(role==="seller"){
+   document.getElementById("sellerName").textContent="स्वागत है, "+(data.name||user.email);
+   showPage("seller");
+  }else if(role==="delivery"){
+   document.getElementById("deliveryName").textContent="स्वागत है, "+(data.name||user.email);
+   showPage("delivery");
+  }else if(role==="customer"){
+   document.getElementById("customerName").textContent="स्वागत है, "+(data.name||user.email);
+   showPage("customer");
+  }else{
+   await signOut(auth);
+   showPage("login");
+   message("loginMessage","आपकी Account Role मान्य नहीं है।");
+  }
+ }catch(e){
+  await signOut(auth);
+  showPage("login");
+  message("loginMessage","Profile खोलने में समस्या: "+errorText(e));
+ }
+}
+
+window.resetPassword=async function(){
+ const email=document.getElementById("loginEmail").value.trim();
+ if(!email){
+  message("loginMessage","पहले अपना Email लिखें।");return;
+ }
+ try{
+  await sendPasswordResetEmail(auth,email);
+  message("loginMessage","Password Reset Link आपके Email पर भेज दिया गया है।");
+ }catch(e){
+  message("loginMessage",errorText(e));
+ }
+};
+
+window.logoutUser=async function(){
+ await signOut(auth);
+ showPage("welcome");
+};
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  openDashboard(user);
+ }else{
+  showPage("welcome");
+ }
+});
+
+</script>
+</body>
+</html>
