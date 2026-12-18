@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -86,6 +85,13 @@ h2,h3{margin-top:0}
 .tracking-cancelled{padding:12px;background:#fee2e2;color:#991b1b;border-radius:9px;font-weight:bold;margin-top:12px}
 .cancel-order-btn{background:#dc2626;color:white;width:100%;margin-top:9px}
 .cancel-note{font-size:12px;color:#64748b;margin-top:7px}
+.return-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:13px;margin-top:12px}
+.return-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:5px 0}
+.return-requested{background:#fef3c7;color:#92400e}
+.return-approved{background:#dbeafe;color:#1d4ed8}
+.return-rejected{background:#fee2e2;color:#991b1b}
+.return-refunded{background:#dcfce7;color:#166534}
+.return-expired{background:#e2e8f0;color:#475569}
 footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 @media(max-width:700px){
  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -148,8 +154,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
  <label>Mobile Number</label>
  <input id="regPhone" type="tel" placeholder="Mobile Number">
  <div id="sellerFields" class="hidden">
-  <hr>
-  <h3>🏪 Shop Details</h3>
+  <hr><h3>🏪 Shop Details</h3>
   <label>Shop का नाम</label>
   <input id="shopName" placeholder="अपनी दुकान का नाम">
   <label>Shop का पूरा पता</label>
@@ -166,13 +171,13 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 <section id="pending" class="card auth hidden center">
  <h2>⏳ Seller Approval Pending</h2>
  <p>तुम्हारा Seller Registration प्राप्त हो गया है।</p>
- <p class="muted">Admin द्वारा मंजूरी मिलने के बाद तुम अपने Seller Dashboard में Login कर पाओगे।</p>
+ <p class="muted">Admin की मंजूरी मिलने के बाद Seller Dashboard खुलेगा।</p>
  <button class="full secondary" onclick="logoutUser()">Logout</button>
 </section>
 
 <section id="rejected" class="card auth hidden center">
  <h2>Seller Application</h2>
- <p>तुम्हारा Seller आवेदन अभी स्वीकार नहीं किया गया है।</p>
+ <p>तुम्हारा Seller आवेदन स्वीकार नहीं किया गया है।</p>
  <p class="muted">कृपया Admin से संपर्क करो।</p>
  <button class="full secondary" onclick="logoutUser()">Logout</button>
 </section>
@@ -224,32 +229,21 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
  </div>
  <div class="card">
   <h3>➕ नया Product जोड़ें</h3>
-  <label>Product का नाम</label>
-  <input id="newProductName" placeholder="Product Name">
-  <label>Price (₹)</label>
-  <input id="newProductPrice" type="number" min="1" placeholder="Product Price">
+  <label>Product का नाम</label><input id="newProductName" placeholder="Product Name">
+  <label>Price (₹)</label><input id="newProductPrice" type="number" min="1" placeholder="Product Price">
   <label>Category</label>
   <select id="newProductCategory">
    <option>Fashion</option><option>Electronics</option><option>Home</option>
    <option>Beauty</option><option>Grocery</option><option>Other</option>
   </select>
-  <label>Product Image URL</label>
-  <input id="newProductImage" type="url" placeholder="https://...">
-  <label>Stock</label>
-  <input id="newProductStock" type="number" min="0" value="1">
-  <label>Description</label>
-  <textarea id="newProductDescription" placeholder="Product की जानकारी"></textarea>
+  <label>Product Image URL</label><input id="newProductImage" type="url" placeholder="https://...">
+  <label>Stock</label><input id="newProductStock" type="number" min="0" value="1">
+  <label>Description</label><textarea id="newProductDescription" placeholder="Product की जानकारी"></textarea>
   <button class="full green" id="addProductBtn" onclick="addProduct()">Product Submit करें</button>
   <div id="sellerMessage"></div>
  </div>
- <div class="card">
-  <h3>📦 My Products</h3>
-  <div id="sellerProducts">Products लोड हो रहे हैं...</div>
- </div>
- <div class="card">
-  <h3>🧾 Customer Orders</h3>
-  <div id="sellerOrders">Orders लोड हो रहे हैं...</div>
- </div>
+ <div class="card"><h3>📦 My Products</h3><div id="sellerProducts">Products लोड हो रहे हैं...</div></div>
+ <div class="card"><h3>🧾 Customer Orders</h3><div id="sellerOrders">Orders लोड हो रहे हैं...</div></div>
  <button class="full danger" onclick="logoutUser()">Logout</button>
 </section>
 
@@ -262,17 +256,11 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
    <div>🚚<strong>My Deliveries</strong></div>
    <div>📋<strong>Delivery History</strong></div>
   </div>
-  <p class="muted">यहाँ तुम्हें Admin द्वारा Assign किए गए Orders दिखाई देंगे।</p>
+  <p class="muted">यहाँ Admin द्वारा Assign किए गए Orders दिखाई देंगे।</p>
   <button class="full secondary" onclick="loadDeliveryOrders()">🔄 Refresh Orders</button>
  </div>
- <div class="card">
-  <h3>📦 मेरे Assigned Orders</h3>
-  <div id="deliveryOrders">Orders लोड हो रहे हैं...</div>
- </div>
- <div class="card">
-  <h3>✅ Delivered Orders</h3>
-  <div id="deliveryHistory">History लोड हो रही है...</div>
- </div>
+ <div class="card"><h3>📦 मेरे Assigned Orders</h3><div id="deliveryOrders">Orders लोड हो रहे हैं...</div></div>
+ <div class="card"><h3>✅ Delivered Orders</h3><div id="deliveryHistory">History लोड हो रही है...</div></div>
  <button class="full danger" onclick="logoutUser()">Logout</button>
 </section>
 
@@ -289,25 +277,18 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
    <div>🛵<strong>Delivery Partners</strong></div>
   </div>
  </div>
+ <div class="card"><h3>🏪 Seller Applications</h3><div id="adminSellers">लोड हो रहा है...</div></div>
+ <div class="card"><h3>🛍️ Pending Product Approvals</h3><div id="adminProducts">लोड हो रहा है...</div></div>
+ <div class="card"><h3>👥 Registered Users और Delivery Partners</h3><div id="adminUsers">लोड हो रहा है...</div></div>
+ <div class="card"><h3>🛵 Delivery Partners</h3><div id="adminDeliveryPartners">Delivery Partners लोड हो रहे हैं...</div></div>
+ <div class="card"><h3>📦 All Customer Orders और Assignment</h3><div id="adminOrders">Orders लोड हो रहे हैं...</div></div>
+
+ <!-- नया Return और Cash Refund Section -->
  <div class="card">
-  <h3>🏪 Seller Applications</h3>
-  <div id="adminSellers">लोड हो रहा है...</div>
- </div>
- <div class="card">
-  <h3>🛍️ Pending Product Approvals</h3>
-  <div id="adminProducts">लोड हो रहा है...</div>
- </div>
- <div class="card">
-  <h3>👥 Registered Users और Delivery Partners</h3>
-  <div id="adminUsers">लोड हो रहा है...</div>
- </div>
- <div class="card">
-  <h3>🛵 Delivery Partners</h3>
-  <div id="adminDeliveryPartners">Delivery Partners लोड हो रहे हैं...</div>
- </div>
- <div class="card">
-  <h3>📦 All Customer Orders और Assignment</h3>
-  <div id="adminOrders">Orders लोड हो रहे हैं...</div>
+  <h3>↩️ Customer Return & Cash Refund</h3>
+  <p class="muted">पहले सामान वापस प्राप्त करें और जाँच करें। उसके बाद ग्राहक को नकद Refund देकर यहाँ Completed करें।</p>
+  <button class="full secondary" onclick="loadAdminReturns()">🔄 Refresh Return Requests</button>
+  <div id="adminReturns">Return Requests लोड हो रही हैं...</div>
  </div>
  <button class="full danger" onclick="logoutUser()">Logout</button>
 </section>
@@ -342,69 +323,42 @@ const firebaseConfig={
  messagingSenderId:"759612763792",
  appId:"1:759612763792:web:dc16e8acee3e2191227215"
 };
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
 const pages=["welcome","login","register","pending","rejected","customer","seller","delivery","admin","shopPage"];
-let products=[];
-let selectedCategory="सभी";
-let currentUserData=null;
-let deliveryPartners=[];
-let sellerProducts=[];
-let editingSellerProductId=null;
+let products=[],selectedCategory="सभी",currentUserData=null,deliveryPartners=[],sellerProducts=[],editingSellerProductId=null;
 
 const categories=[
- {name:"सभी",icon:"🛍️"},
- {name:"Fashion",icon:"👕"},
- {name:"Electronics",icon:"📱"},
- {name:"Home",icon:"🏠"},
- {name:"Beauty",icon:"💄"},
- {name:"Grocery",icon:"🛒"},
- {name:"Other",icon:"📦"}
+ {name:"सभी",icon:"🛍️"},{name:"Fashion",icon:"👕"},
+ {name:"Electronics",icon:"📱"},{name:"Home",icon:"🏠"},
+ {name:"Beauty",icon:"💄"},{name:"Grocery",icon:"🛒"},{name:"Other",icon:"📦"}
 ];
-
 const orderStages=[
- {key:"placed",label:"Order Placed"},
- {key:"confirmed",label:"Confirmed"},
- {key:"packed",label:"Packed"},
- {key:"shipped",label:"Shipped"},
- {key:"picked_up",label:"Picked Up"},
- {key:"out_for_delivery",label:"Out for Delivery"},
+ {key:"placed",label:"Order Placed"},{key:"confirmed",label:"Confirmed"},
+ {key:"packed",label:"Packed"},{key:"shipped",label:"Shipped"},
+ {key:"picked_up",label:"Picked Up"},{key:"out_for_delivery",label:"Out for Delivery"},
  {key:"delivered",label:"Delivered"}
 ];
-
 const orderLabels={
- placed:"Order Placed",
- confirmed:"Order Confirmed",
- packed:"Packed",
- shipped:"Shipped",
- picked_up:"Picked Up",
- out_for_delivery:"Out for Delivery",
- delivered:"Delivered",
- cancelled:"Cancelled"
+ placed:"Order Placed",confirmed:"Order Confirmed",packed:"Packed",
+ shipped:"Shipped",picked_up:"Picked Up",out_for_delivery:"Out for Delivery",
+ delivered:"Delivered",cancelled:"Cancelled"
 };
-
-function getSaved(key){
- try{return JSON.parse(localStorage.getItem(key)||"[]")}
- catch{return []}
-}
-let cart=getSaved("indshop_cart");
-let wishlist=getSaved("indshop_wishlist");
-
+const returnLabels={
+ requested:"Return Request Pending",approved:"Return Approved",
+ rejected:"Return Rejected",refunded:"Cash Refund Completed"
+};
+function getSaved(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}}
+let cart=getSaved("indshop_cart"),wishlist=getSaved("indshop_wishlist");
 function saveLocal(){
  localStorage.setItem("indshop_cart",JSON.stringify(cart));
- localStorage.setItem("indshop_wishlist",JSON.stringify(wishlist));
- updateCartCount();
+ localStorage.setItem("indshop_wishlist",JSON.stringify(wishlist));updateCartCount();
 }
-function money(value){
- return "₹"+Number(value||0).toLocaleString("en-IN");
-}
+function money(value){return "₹"+Number(value||0).toLocaleString("en-IN")}
 function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function message(id,text){
  const el=document.getElementById(id);
@@ -412,10 +366,8 @@ function message(id,text){
 }
 function errorText(e){
  const errors={
- "auth/invalid-email":"Email सही नहीं है।",
- "auth/user-not-found":"यह अकाउंट नहीं मिला।",
- "auth/wrong-password":"Password गलत है।",
- "auth/invalid-credential":"Email या Password गलत है।",
+ "auth/invalid-email":"Email सही नहीं है।","auth/user-not-found":"यह अकाउंट नहीं मिला।",
+ "auth/wrong-password":"Password गलत है।","auth/invalid-credential":"Email या Password गलत है।",
  "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
  "auth/weak-password":"Password कम से कम 6 अक्षर का रखें।",
  "auth/network-request-failed":"Internet Connection चेक करें।",
@@ -423,19 +375,15 @@ function errorText(e){
  };
  return errors[e.code]||e.message||"कुछ गड़बड़ हुई।";
 }
-
 function showPage(id){
  pages.forEach(p=>document.getElementById(p)?.classList.add("hidden"));
  document.getElementById(id)?.classList.remove("hidden");
  document.getElementById("bottomNav").classList.add("hidden");
 }
 window.showPage=showPage;
-
 window.toggleSellerFields=function(){
- const seller=document.getElementById("regRole").value==="seller";
- document.getElementById("sellerFields").classList.toggle("hidden",!seller);
+ document.getElementById("sellerFields").classList.toggle("hidden",document.getElementById("regRole").value!=="seller");
 };
-
 window.registerUser=async function(){
  const name=document.getElementById("regName").value.trim();
  const email=document.getElementById("regEmail").value.trim();
@@ -444,302 +392,168 @@ window.registerUser=async function(){
  const role=document.getElementById("regRole").value;
  const shopName=document.getElementById("shopName").value.trim();
  const shopAddress=document.getElementById("shopAddress").value.trim();
-
- if(!name||!email||!phone||!password){
-  message("registerMessage","सभी जानकारी भरें।");return;
- }
- if(role==="seller"&&(!shopName||!shopAddress)){
-  message("registerMessage","Shop का नाम और पता भरें।");return;
- }
- if(password.length<6){
-  message("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");return;
- }
-
- const btn=document.getElementById("registerBtn");
- btn.disabled=true;
+ if(!name||!email||!phone||!password){message("registerMessage","सभी जानकारी भरें।");return}
+ if(role==="seller"&&(!shopName||!shopAddress)){message("registerMessage","Shop का नाम और पता भरें।");return}
+ if(password.length<6){message("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");return}
+ const btn=document.getElementById("registerBtn");btn.disabled=true;
  try{
   const result=await createUserWithEmailAndPassword(auth,email,password);
-  const userData={
-   name,email,phone,
-   role:role==="seller"?"seller_pending":"customer",
-   createdAt:serverTimestamp()
-  };
-  if(role==="seller"){
-   userData.shopName=shopName;
-   userData.shopAddress=shopAddress;
-  }
+  const userData={name,email,phone,role:role==="seller"?"seller_pending":"customer",createdAt:serverTimestamp()};
+  if(role==="seller"){userData.shopName=shopName;userData.shopAddress=shopAddress}
   await setDoc(doc(db,"users",result.user.uid),userData);
  }catch(e){
-  message("registerMessage",errorText(e));
-  if(auth.currentUser)await signOut(auth);
+  message("registerMessage",errorText(e));if(auth.currentUser)await signOut(auth);
  }finally{btn.disabled=false}
 };
-
 window.loginUser=async function(){
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
- if(!email||!password){
-  message("loginMessage","Email और Password दोनों भरें।");return;
- }
- const btn=document.getElementById("loginBtn");
- btn.disabled=true;
- try{
-  await signInWithEmailAndPassword(auth,email,password);
- }catch(e){
-  message("loginMessage",errorText(e));
- }finally{btn.disabled=false}
+ if(!email||!password){message("loginMessage","Email और Password दोनों भरें।");return}
+ const btn=document.getElementById("loginBtn");btn.disabled=true;
+ try{await signInWithEmailAndPassword(auth,email,password)}
+ catch(e){message("loginMessage",errorText(e))}
+ finally{btn.disabled=false}
 };
-
 async function openDashboard(user){
  try{
   const snap=await getDoc(doc(db,"users",user.uid));
-  if(!snap.exists()){
-   await signOut(auth);showPage("login");
-   message("loginMessage","आपकी Profile नहीं मिली।");return;
-  }
-
-  const data=snap.data();
-  currentUserData=data;
-
+  if(!snap.exists()){await signOut(auth);showPage("login");message("loginMessage","आपकी Profile नहीं मिली।");return}
+  const data=snap.data();currentUserData=data;
   if(data.role==="customer"){
-   showPage("customer");
-   document.getElementById("bottomNav").classList.remove("hidden");
-   await loadProducts();
-   renderCategories();
-   renderProducts();
-   updateCartCount();
-  }else if(data.role==="seller_pending"){
-   showPage("pending");
-  }else if(data.role==="seller_rejected"){
-   showPage("rejected");
-  }else if(data.role==="seller"){
-   showPage("seller");
-   document.getElementById("sellerName").textContent="स्वागत है, "+(data.name||user.email);
+   showPage("customer");document.getElementById("bottomNav").classList.remove("hidden");
+   await loadProducts();renderCategories();renderProducts();updateCartCount();
+  }else if(data.role==="seller_pending")showPage("pending");
+  else if(data.role==="seller_rejected")showPage("rejected");
+  else if(data.role==="seller"){
+   showPage("seller");document.getElementById("sellerName").textContent="स्वागत है, "+(data.name||user.email);
    document.getElementById("sellerShopName").textContent="Shop: "+(data.shopName||"");
-   await loadSellerProducts();
-   await loadSellerOrders();
+   await loadSellerProducts();await loadSellerOrders();
   }else if(data.role==="delivery"){
-   showPage("delivery");
-   document.getElementById("deliveryName").textContent="स्वागत है, "+(data.name||user.email);
+   showPage("delivery");document.getElementById("deliveryName").textContent="स्वागत है, "+(data.name||user.email);
    await loadDeliveryOrders();
   }else if(data.role==="admin"){
-   showPage("admin");
-   document.getElementById("adminName").textContent="स्वागत है, "+(data.name||user.email);
+   showPage("admin");document.getElementById("adminName").textContent="स्वागत है, "+(data.name||user.email);
    await loadAdminData();
   }else{
-   await signOut(auth);showPage("login");
-   message("loginMessage","आपकी Account Role मान्य नहीं है।");
+   await signOut(auth);showPage("login");message("loginMessage","आपकी Account Role मान्य नहीं है।");
   }
- }catch(e){
-  await signOut(auth);showPage("login");
-  message("loginMessage","Profile खोलने में समस्या: "+errorText(e));
- }
+ }catch(e){await signOut(auth);showPage("login");message("loginMessage","Profile खोलने में समस्या: "+errorText(e))}
 }
-
 async function loadProducts(){
- const info=document.getElementById("productMessage");
- info.textContent="Products लोड हो रहे हैं...";
+ const info=document.getElementById("productMessage");info.textContent="Products लोड हो रहे हैं...";
  try{
-  const q=query(collection(db,"products"),where("status","==","active"));
-  const snap=await getDocs(q);
+  const snap=await getDocs(query(collection(db,"products"),where("status","==","active")));
   products=snap.docs.map(d=>({id:d.id,...d.data()}));
   info.textContent=products.length?"":"अभी कोई Active Product उपलब्ध नहीं है।";
- }catch(e){
-  products=[];
-  info.textContent="Products लोड नहीं हो पाए: "+errorText(e);
- }
+ }catch(e){products=[];info.textContent="Products लोड नहीं हो पाए: "+errorText(e)}
 }
-
 function renderCategories(){
  document.getElementById("categoryList").innerHTML=categories.map(c=>
   `<button class="cat" onclick="chooseCategory('${c.name}')"><span>${c.icon}</span><small>${c.name}</small></button>`
  ).join("");
 }
 window.chooseCategory=function(name){
- selectedCategory=name;
- document.getElementById("productHeading").textContent=name==="सभी"?"सभी Products":name+" Products";
- renderProducts();
+ selectedCategory=name;document.getElementById("productHeading").textContent=name==="सभी"?"सभी Products":name+" Products";renderProducts();
 };
 window.clearFilters=function(){
- selectedCategory="सभी";
- document.getElementById("searchInput").value="";
- document.getElementById("productHeading").textContent="सभी Products";
- renderProducts();
+ selectedCategory="सभी";document.getElementById("searchInput").value="";
+ document.getElementById("productHeading").textContent="सभी Products";renderProducts();
 };
-
 function renderProducts(){
  const search=(document.getElementById("searchInput")?.value||"").toLowerCase();
- const filtered=products.filter(p=>{
-  const category=String(p.category||"Other");
-  const matchCategory=selectedCategory==="सभी"||category.toLowerCase()===selectedCategory.toLowerCase();
-  const matchSearch=String(p.name||"").toLowerCase().includes(search);
-  return matchCategory&&matchSearch;
- });
+ const filtered=products.filter(p=>
+  (selectedCategory==="सभी"||String(p.category||"Other").toLowerCase()===selectedCategory.toLowerCase())&&
+  String(p.name||"").toLowerCase().includes(search)
+ );
  const box=document.getElementById("productList");
- if(!filtered.length){
-  box.innerHTML='<div class="empty" style="grid-column:1/-1">🛍️<br><br>इस समय दिखाने के लिए कोई Product नहीं है।</div>';
-  return;
- }
+ if(!filtered.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">🛍️<br><br>इस समय दिखाने के लिए कोई Product नहीं है।</div>';return}
  box.innerHTML=filtered.map(p=>{
   const wished=wishlist.includes(p.id);
   const img=p.imageUrl||"https://placehold.co/500x400/e2e8f0/334155?text=IND+SHOP";
   return `<article class="product">
    <button class="wish" onclick="toggleWish('${p.id}')">${wished?"♥":"♡"}</button>
    <img src="${safe(img)}" alt="${safe(p.name||"Product")}" onerror="this.src='https://placehold.co/500x400/e2e8f0/334155?text=IND+SHOP'">
-   <div class="product-info">
-    <div class="product-name">${safe(p.name||"Product")}</div>
-    <div class="price">${money(p.price)}</div>
-    <button onclick="addToCart('${p.id}')">Add to Cart</button>
-   </div>
+   <div class="product-info"><div class="product-name">${safe(p.name||"Product")}</div>
+   <div class="price">${money(p.price)}</div><button onclick="addToCart('${p.id}')">Add to Cart</button></div>
   </article>`;
  }).join("");
 }
-
 window.addToCart=function(id){
- const p=products.find(x=>x.id===id);
- if(!p)return;
- const found=cart.find(x=>x.id===id);
- if(found)found.qty++;
- else cart.push({id,qty:1});
- saveLocal();
- alert("Product Cart में जोड़ दिया गया।");
+ const p=products.find(x=>x.id===id);if(!p)return;
+ const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({id,qty:1});
+ saveLocal();alert("Product Cart में जोड़ दिया गया।");
 };
 window.toggleWish=function(id){
- if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);
- else wishlist.push(id);
+ if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);else wishlist.push(id);
  saveLocal();renderProducts();
 };
-function updateCartCount(){
- document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
-}
+function updateCartCount(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)}
 
 window.openShopPage=function(page){
  document.getElementById("customer").classList.add("hidden");
  document.getElementById("shopPage").classList.remove("hidden");
  document.getElementById("bottomNav").classList.remove("hidden");
-
- const titles={
-  home:"Shopping Home",categories:"Categories",cart:"My Cart",
-  wishlist:"My Wishlist",profile:"My Profile",settings:"Settings",
-  orders:"My Orders",checkout:"Checkout"
- };
-
+ const titles={home:"Shopping Home",categories:"Categories",cart:"My Cart",wishlist:"My Wishlist",profile:"My Profile",settings:"Settings",orders:"My Orders",checkout:"Checkout"};
  document.getElementById("shopPageTitle").textContent=titles[page]||"IND SHOP";
  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
  document.getElementById("nav-"+page)?.classList.add("active");
  const content=document.getElementById("shopPageContent");
-
  if(page==="home"){
-  document.getElementById("shopPage").classList.add("hidden");
-  document.getElementById("customer").classList.remove("hidden");
-  return;
+  document.getElementById("shopPage").classList.add("hidden");document.getElementById("customer").classList.remove("hidden");return;
  }
-
  if(page==="categories"){
-  content.innerHTML='<div class="categories">'+categories.map(c=>
-   `<button class="cat" onclick="chooseCategory('${c.name}');openShopPage('home')"><span>${c.icon}</span><small>${c.name}</small></button>`
-  ).join("")+'</div>';
-
+  content.innerHTML='<div class="categories">'+categories.map(c=>`<button class="cat" onclick="chooseCategory('${c.name}');openShopPage('home')"><span>${c.icon}</span><small>${c.name}</small></button>`).join("")+'</div>';
  }else if(page==="cart"){
-  if(!cart.length){
-   content.innerHTML='<div class="empty">🛒<br><br>आपका Cart अभी खाली है।</div>';
-   return;
-  }
+  if(!cart.length){content.innerHTML='<div class="empty">🛒<br><br>आपका Cart अभी खाली है।</div>';return}
   let total=0;
   content.innerHTML=cart.map(item=>{
-   const p=products.find(x=>x.id===item.id);
-   if(!p)return "";
+   const p=products.find(x=>x.id===item.id);if(!p)return "";
    total+=Number(p.price||0)*item.qty;
-   return `<div class="list-item row">
-    <div><b>${safe(p.name)}</b><br>${money(p.price)} × ${item.qty}</div>
-    <div>
-     <button onclick="changeQty('${item.id}',-1)">−</button>
-     <button onclick="changeQty('${item.id}',1)">+</button>
-     <button class="danger" onclick="removeCart('${item.id}')">×</button>
-    </div>
-   </div>`;
-  }).join("")+
-  `<div class="card"><h3>Total: ${money(total)}</h3>
-   <button class="full green" onclick="openShopPage('checkout')">Proceed to Checkout</button>
-  </div>`;
-
+   return `<div class="list-item row"><div><b>${safe(p.name)}</b><br>${money(p.price)} × ${item.qty}</div>
+    <div><button onclick="changeQty('${item.id}',-1)">−</button> <button onclick="changeQty('${item.id}',1)">+</button>
+    <button class="danger" onclick="removeCart('${item.id}')">×</button></div></div>`;
+  }).join("")+`<div class="card"><h3>Total: ${money(total)}</h3><button class="full green" onclick="openShopPage('checkout')">Proceed to Checkout</button></div>`;
  }else if(page==="checkout"){
-  let total=0;
-  cart.forEach(item=>{
-   const p=products.find(x=>x.id===item.id);
-   if(p)total+=Number(p.price||0)*item.qty;
-  });
-  if(!cart.length){
-   content.innerHTML='<div class="empty">आपका Cart खाली है।</div>';
-   return;
-  }
-  content.innerHTML=`
-   <div class="card">
-    <h3>📦 Delivery Details</h3>
-    <label>Customer Name</label>
-    <input id="checkoutName" value="${safe(currentUserData?.name||"")}">
-    <label>Mobile Number</label>
-    <input id="checkoutPhone" type="tel" value="${safe(currentUserData?.phone||"")}">
-    <label>पूरा Delivery Address</label>
-    <textarea id="checkoutAddress" placeholder="मकान नंबर, गाँव, शहर, जिला, पिन कोड"></textarea>
-    <label>Payment Method</label>
-    <select id="checkoutPayment"><option value="COD">Cash on Delivery (COD)</option></select>
-    <hr>
-    <h3>Order Total: ${money(total)}</h3>
-    <button class="full green" id="placeOrderBtn" onclick="placeOrder()">Confirm Order</button>
-    <div id="checkoutMessage"></div>
-   </div>`;
-
+  let total=0;cart.forEach(item=>{const p=products.find(x=>x.id===item.id);if(p)total+=Number(p.price||0)*item.qty});
+  if(!cart.length){content.innerHTML='<div class="empty">आपका Cart खाली है।</div>';return}
+  content.innerHTML=`<div class="card"><h3>📦 Delivery Details</h3>
+   <label>Customer Name</label><input id="checkoutName" value="${safe(currentUserData?.name||"")}">
+   <label>Mobile Number</label><input id="checkoutPhone" type="tel" value="${safe(currentUserData?.phone||"")}">
+   <label>पूरा Delivery Address</label><textarea id="checkoutAddress" placeholder="मकान नंबर, गाँव, शहर, जिला, पिन कोड"></textarea>
+   <label>Payment Method</label><select id="checkoutPayment"><option value="COD">Cash on Delivery (COD)</option></select>
+   <hr><h3>Order Total: ${money(total)}</h3>
+   <button class="full green" id="placeOrderBtn" onclick="placeOrder()">Confirm Order</button><div id="checkoutMessage"></div></div>`;
  }else if(page==="wishlist"){
   const items=wishlist.map(id=>products.find(p=>p.id===id)).filter(Boolean);
-  content.innerHTML=items.length?items.map(p=>
-   `<div class="list-item row"><div><b>${safe(p.name)}</b><br>${money(p.price)}</div><button onclick="addToCart('${p.id}')">Add to Cart</button></div>`
-  ).join(""):'<div class="empty">❤️<br><br>आपकी Wishlist खाली है।</div>';
-
+  content.innerHTML=items.length?items.map(p=>`<div class="list-item row"><div><b>${safe(p.name)}</b><br>${money(p.price)}</div><button onclick="addToCart('${p.id}')">Add to Cart</button></div>`).join(""):'<div class="empty">❤️<br><br>आपकी Wishlist खाली है।</div>';
  }else if(page==="profile"){
-  content.innerHTML=`<div class="card">
-   <h3>👤 ${safe(currentUserData?.name||"Customer")}</h3>
-   <p>${safe(currentUserData?.email||"")}</p>
-   <p>${safe(currentUserData?.phone||"")}</p>
-  </div>
-  <div class="list-item" onclick="openShopPage('orders')">📦 My Orders</div>
-  <div class="list-item" onclick="openShopPage('wishlist')">❤️ My Wishlist</div>
-  <div class="list-item" onclick="openShopPage('settings')">⚙️ Settings</div>
-  <div class="list-item">📍 My Addresses <span class="muted">जल्द उपलब्ध</span></div>
-  <div class="list-item">⭐ My Reviews <span class="muted">जल्द उपलब्ध</span></div>
-  <div class="list-item">☎️ Help & Support <span class="muted">जल्द उपलब्ध</span></div>
-  <button class="full danger" onclick="logoutUser()">Logout</button>`;
-
+  content.innerHTML=`<div class="card"><h3>👤 ${safe(currentUserData?.name||"Customer")}</h3><p>${safe(currentUserData?.email||"")}</p><p>${safe(currentUserData?.phone||"")}</p></div>
+   <div class="list-item" onclick="openShopPage('orders')">📦 My Orders</div>
+   <div class="list-item" onclick="openShopPage('wishlist')">❤️ My Wishlist</div>
+   <div class="list-item" onclick="openShopPage('settings')">⚙️ Settings</div>
+   <div class="list-item">📍 My Addresses <span class="muted">जल्द उपलब्ध</span></div>
+   <div class="list-item">⭐ My Reviews <span class="muted">जल्द उपलब्ध</span></div>
+   <div class="list-item">☎️ Help & Support <span class="muted">जल्द उपलब्ध</span></div>
+   <button class="full danger" onclick="logoutUser()">Logout</button>`;
  }else if(page==="settings"){
   content.innerHTML=`<div class="list-item">🌐 Language: हिन्दी / English</div>
-  <div class="list-item">🔔 Notifications <span class="muted">अगले चरण में</span></div>
-  <div class="list-item">🔐 Password बदलें</div>
-  <div class="list-item">🔒 Privacy Policy <span class="muted">जल्द उपलब्ध</span></div>
-  <div class="list-item">📄 Terms & Conditions <span class="muted">जल्द उपलब्ध</span></div>
-  <button class="full secondary" onclick="resetPassword()">Password Reset Email भेजें</button>
-  <button class="full danger" onclick="logoutUser()">Logout</button>`;
-
+   <div class="list-item">🔔 Notifications <span class="muted">अगले चरण में</span></div>
+   <div class="list-item">🔐 Password बदलें</div>
+   <div class="list-item">🔒 Privacy Policy <span class="muted">जल्द उपलब्ध</span></div>
+   <div class="list-item">📄 Terms & Conditions <span class="muted">जल्द उपलब्ध</span></div>
+   <button class="full secondary" onclick="resetPassword()">Password Reset Email भेजें</button>
+   <button class="full danger" onclick="logoutUser()">Logout</button>`;
  }else if(page==="orders"){
-  content.innerHTML='<div id="customerOrders">Orders लोड हो रहे हैं...</div>';
-  loadCustomerOrders();
+  content.innerHTML='<div id="customerOrders">Orders लोड हो रहे हैं...</div>';loadCustomerOrders();
  }
 };
-
 window.changeQty=function(id,change){
- const item=cart.find(x=>x.id===id);
- if(!item)return;
- item.qty+=change;
- if(item.qty<=0)cart=cart.filter(x=>x.id===id);
+ const item=cart.find(x=>x.id===id);if(!item)return;
+ item.qty+=change;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
  saveLocal();openShopPage("cart");
 };
-window.removeCart=function(id){
- cart=cart.filter(x=>x.id!==id);
- saveLocal();openShopPage("cart");
-};
-window.focusSearch=function(){
- openShopPage("home");
- document.getElementById("searchInput").focus();
-};
+window.removeCart=function(id){cart=cart.filter(x=>x.id!==id);saveLocal();openShopPage("cart")};
+window.focusSearch=function(){openShopPage("home");document.getElementById("searchInput").focus()};
 
 window.addProduct=async function(){
  if(!auth.currentUser)return;
@@ -749,105 +563,50 @@ window.addProduct=async function(){
  const imageUrl=document.getElementById("newProductImage").value.trim();
  const stock=Number(document.getElementById("newProductStock").value);
  const description=document.getElementById("newProductDescription").value.trim();
-
- if(!name||!price||price<=0||!Number.isInteger(stock)||stock<0){
-  message("sellerMessage","Product Name, सही Price और Stock भरें।");return;
- }
- const btn=document.getElementById("addProductBtn");
- btn.disabled=true;
+ if(!name||!price||price<=0||!Number.isInteger(stock)||stock<0){message("sellerMessage","Product Name, सही Price और Stock भरें।");return}
+ const btn=document.getElementById("addProductBtn");btn.disabled=true;
  try{
   const newRef=doc(collection(db,"products"));
-  await setDoc(newRef,{
-   name,price,category,imageUrl,stock,description,
-   sellerId:auth.currentUser.uid,status:"pending",
-   createdAt:serverTimestamp(),updatedAt:serverTimestamp()
-  });
+  await setDoc(newRef,{name,price,category,imageUrl,stock,description,sellerId:auth.currentUser.uid,status:"pending",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
   message("sellerMessage","Product Admin Approval के लिए भेज दिया गया है।");
-  document.getElementById("newProductName").value="";
-  document.getElementById("newProductPrice").value="";
-  document.getElementById("newProductImage").value="";
-  document.getElementById("newProductStock").value="1";
-  document.getElementById("newProductDescription").value="";
-  await loadSellerProducts();
- }catch(e){
-  message("sellerMessage","Product नहीं जुड़ पाया: "+errorText(e));
- }finally{btn.disabled=false}
+  ["newProductName","newProductPrice","newProductImage","newProductDescription"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("newProductStock").value="1";await loadSellerProducts();
+ }catch(e){message("sellerMessage","Product नहीं जुड़ पाया: "+errorText(e))}
+ finally{btn.disabled=false}
 };
-
 async function loadSellerProducts(){
- const box=document.getElementById("sellerProducts");
- box.textContent="Products लोड हो रहे हैं...";
+ const box=document.getElementById("sellerProducts");box.textContent="Products लोड हो रहे हैं...";
  try{
-  const q=query(collection(db,"products"),where("sellerId","==",auth.currentUser.uid));
-  const snap=await getDocs(q);
+  const snap=await getDocs(query(collection(db,"products"),where("sellerId","==",auth.currentUser.uid)));
   sellerProducts=snap.docs.map(d=>({id:d.id,...d.data()}));
-  if(!sellerProducts.length){
-   editingSellerProductId=null;
-   box.innerHTML='<div class="empty">अभी आपने कोई Product नहीं जोड़ा है।</div>';
-   return;
-  }
+  if(!sellerProducts.length){editingSellerProductId=null;box.innerHTML='<div class="empty">अभी आपने कोई Product नहीं जोड़ा है।</div>';return}
   renderSellerProducts();
- }catch(e){box.textContent="Products लोड नहीं हुए: "+errorText(e)}
+ }catch(e){box.textContent="Products नहीं हुए: "+errorText(e)}
 }
-
 function renderSellerProducts(){
- const box=document.getElementById("sellerProducts");
- if(!box)return;
- if(!sellerProducts.length){
-  box.innerHTML='<div class="empty">अभी आपने कोई Product नहीं जोड़ा है।</div>';
-  return;
- }
+ const box=document.getElementById("sellerProducts");if(!box)return;
+ if(!sellerProducts.length){box.innerHTML='<div class="empty">अभी आपने कोई Product नहीं जोड़ा है।</div>';return}
  box.innerHTML=sellerProducts.map(p=>{
   const isEditing=editingSellerProductId===p.id;
-  const editForm=isEditing?`
-   <div class="edit-box">
-    <h4>✏️ Product Edit करें</h4>
-    <label>Product का नाम</label>
-    <input id="editName_${p.id}" value="${safe(p.name||"")}" placeholder="Product Name">
-    <label>Price (₹)</label>
-    <input id="editPrice_${p.id}" type="number" min="1" step="0.01" value="${safe(p.price??"")}" placeholder="Product Price">
-    <label>Category</label>
-    <select id="editCategory_${p.id}">
-     ${["Fashion","Electronics","Home","Beauty","Grocery","Other"].map(c=>
-      `<option value="${c}" ${p.category===c?"selected":""}>${c}</option>`
-     ).join("")}
-    </select>
-    <label>Product Image URL</label>
-    <input id="editImage_${p.id}" type="url" value="${safe(p.imageUrl||"")}" placeholder="https://...">
-    <label>Stock (उपलब्ध Quantity)</label>
-    <input id="editStock_${p.id}" type="number" min="0" step="1" value="${safe(p.stock??0)}">
-    <label>Description</label>
-    <textarea id="editDescription_${p.id}" placeholder="Product की जानकारी">${safe(p.description||"")}</textarea>
-    <div class="muted">Product Status: ${safe(p.status)} — Edit करने पर Approval Status नहीं बदलेगा।</div>
-    <button class="full green" id="saveEdit_${p.id}" onclick="saveSellerProduct('${p.id}')">💾 Changes Save करें</button>
-    <button class="full secondary" onclick="cancelSellerProductEdit()">Cancel</button>
-    <div id="editMessage_${p.id}"></div>
-   </div>`:"";
-  return `<div class="list-item">
-   <div class="row"><b>${safe(p.name)}</b><span class="status">${safe(p.status)}</span></div>
-   <p>${money(p.price)} | Stock: <b>${safe(p.stock??0)}</b></p>
-   <p class="muted">Category: ${safe(p.category||"Other")}</p>
-   <div class="product-actions">
-    <button class="orange" onclick="editSellerProduct('${p.id}')">✏️ Edit / Stock</button>
-    <button class="danger" onclick="deleteSellerProduct('${p.id}')">Delete</button>
-   </div>
-   ${editForm}
-  </div>`;
+  const editForm=isEditing?`<div class="edit-box"><h4>✏️ Product Edit करें</h4>
+   <label>Product का नाम</label><input id="editName_${p.id}" value="${safe(p.name||"")}">
+   <label>Price (₹)</label><input id="editPrice_${p.id}" type="number" min="1" step="0.01" value="${safe(p.price??"")}">
+   <label>Category</label><select id="editCategory_${p.id}">${["Fashion","Electronics","Home","Beauty","Grocery","Other"].map(c=>`<option value="${c}" ${p.category===c?"selected":""}>${c}</option>`).join("")}</select>
+   <label>Product Image URL</label><input id="editImage_${p.id}" type="url" value="${safe(p.imageUrl||"")}">
+   <label>Stock</label><input id="editStock_${p.id}" type="number" min="0" step="1" value="${safe(p.stock??0)}">
+   <label>Description</label><textarea id="editDescription_${p.id}">${safe(p.description||"")}</textarea>
+   <div class="muted">Product Status: ${safe(p.status)} — Edit करने पर Approval Status नहीं बदलेगा।</div>
+   <button class="full green" id="saveEdit_${p.id}" onclick="saveSellerProduct('${p.id}')">💾 Changes Save करें</button>
+   <button class="full secondary" onclick="cancelSellerProductEdit()">Cancel</button><div id="editMessage_${p.id}"></div></div>`:"";
+  return `<div class="list-item"><div class="row"><b>${safe(p.name)}</b><span class="status">${safe(p.status)}</span></div>
+   <p>${money(p.price)} | Stock: <b>${safe(p.stock??0)}</b></p><p class="muted">Category: ${safe(p.category||"Other")}</p>
+   <div class="product-actions"><button class="orange" onclick="editSellerProduct('${p.id}')">✏️ Edit / Stock</button><button class="danger" onclick="deleteSellerProduct('${p.id}')">Delete</button></div>${editForm}</div>`;
  }).join("");
 }
-
-window.editSellerProduct=function(id){
- const product=sellerProducts.find(p=>p.id===id);
- if(!product){alert("Product नहीं मिला। Refresh करके दोबारा कोशिश करें।");return}
- editingSellerProductId=id;renderSellerProducts();
-};
-window.cancelSellerProductEdit=function(){
- editingSellerProductId=null;renderSellerProducts();
-};
+window.editSellerProduct=function(id){if(!sellerProducts.find(p=>p.id===id)){alert("Product नहीं मिला।");return}editingSellerProductId=id;renderSellerProducts()};
+window.cancelSellerProductEdit=function(){editingSellerProductId=null;renderSellerProducts()};
 window.saveSellerProduct=async function(id){
  if(!auth.currentUser)return;
- const product=sellerProducts.find(p=>p.id===id);
- if(!product){alert("Product नहीं मिला।");return}
  const name=document.getElementById("editName_"+id)?.value.trim()||"";
  const price=Number(document.getElementById("editPrice_"+id)?.value);
  const category=document.getElementById("editCategory_"+id)?.value||"Other";
@@ -856,142 +615,81 @@ window.saveSellerProduct=async function(id){
  const stock=Number(stockValue);
  const description=document.getElementById("editDescription_"+id)?.value.trim()||"";
  const errorBox=document.getElementById("editMessage_"+id);
- if(!name){
-  if(errorBox)errorBox.innerHTML='<div class="message">Product का नाम भरें।</div>';return;
- }
- if(!Number.isFinite(price)||price<=0){
-  if(errorBox)errorBox.innerHTML='<div class="message">Price शून्य से अधिक होना चाहिए।</div>';return;
- }
- if(stockValue===""||!Number.isInteger(stock)||stock<0){
-  if(errorBox)errorBox.innerHTML='<div class="message">Stock 0 या उससे अधिक पूरा नंबर होना चाहिए।</div>';return;
- }
- const btn=document.getElementById("saveEdit_"+id);
- if(btn)btn.disabled=true;
+ if(!name||!Number.isFinite(price)||price<=0||stockValue===""||!Number.isInteger(stock)||stock<0){if(errorBox)errorBox.innerHTML='<div class="message">नाम, सही Price और Stock भरें।</div>';return}
+ const btn=document.getElementById("saveEdit_"+id);if(btn)btn.disabled=true;
  try{
-  await updateDoc(doc(db,"products",id),{
-   name,price,category,imageUrl,stock,description,updatedAt:serverTimestamp()
-  });
-  alert("✅ Product की जानकारी और Stock सफलतापूर्वक Update हो गया!");
-  editingSellerProductId=null;await loadSellerProducts();
- }catch(e){
-  if(errorBox)errorBox.innerHTML='<div class="message">'+safe("Update नहीं हुआ: "+errorText(e))+'</div>';
-  if(btn)btn.disabled=false;
- }
+  await updateDoc(doc(db,"products",id),{name,price,category,imageUrl,stock,description,updatedAt:serverTimestamp()});
+  alert("✅ Product Update हो गया!");editingSellerProductId=null;await loadSellerProducts();
+ }catch(e){if(errorBox)errorBox.innerHTML='<div class="message">'+safe("Update नहीं हुआ: "+errorText(e))+'</div>';if(btn)btn.disabled=false}
 };
 window.deleteSellerProduct=async function(id){
  if(!confirm("क्या आप यह Product हटाना चाहते हैं?"))return;
- try{
-  await deleteDoc(doc(db,"products",id));
-  if(editingSellerProductId===id)editingSellerProductId=null;
-  await loadSellerProducts();
- }catch(e){alert("Product हट नहीं पाया: "+errorText(e))}
+ try{await deleteDoc(doc(db,"products",id));if(editingSellerProductId===id)editingSellerProductId=null;await loadSellerProducts()}
+ catch(e){alert("Product हट नहीं पाया: "+errorText(e))}
 };
 
-// ADMIN DASHBOARD
+// ADMIN DATA
 async function loadAdminData(){
- const sellerBox=document.getElementById("adminSellers");
- const productBox=document.getElementById("adminProducts");
- const userBox=document.getElementById("adminUsers");
- sellerBox.textContent="लोड हो रहा है...";
- productBox.textContent="लोड हो रहा है...";
- userBox.textContent="लोड हो रहा है...";
+ const sellerBox=document.getElementById("adminSellers"),productBox=document.getElementById("adminProducts"),userBox=document.getElementById("adminUsers");
+ sellerBox.textContent="लोड हो रहा है...";productBox.textContent="लोड हो रहा है...";userBox.textContent="लोड हो रहा है...";
  try{
   const userSnap=await getDocs(collection(db,"users"));
   const users=userSnap.docs.map(d=>({id:d.id,...d.data()}));
   deliveryPartners=users.filter(u=>u.role==="delivery");
   const pendingSellers=users.filter(u=>u.role==="seller_pending");
-  sellerBox.innerHTML=pendingSellers.length?pendingSellers.map(u=>`
-   <div class="list-item">
-    <b>${safe(u.name)}</b><p>${safe(u.email)} | ${safe(u.phone)}</p>
-    <p>Shop: ${safe(u.shopName||"")}</p><p>Address: ${safe(u.shopAddress||"")}</p>
-    <button class="green" onclick="approveSeller('${u.id}')">Approve Seller</button>
-    <button class="danger" onclick="rejectSeller('${u.id}')">Reject</button>
-   </div>`).join(""):'<div class="empty">कोई Pending Seller Application नहीं है।</div>';
-  userBox.innerHTML=users.map(u=>`
-   <div class="list-item">
-    <b>${safe(u.name||"नाम नहीं")}</b><p>${safe(u.email||"")} | Role: ${safe(u.role||"")}</p>
-    ${u.role==="customer"?`<button class="orange" onclick="makeDeliveryPartner('${u.id}')">Make Delivery Partner</button>`:""}
-    ${u.role==="delivery"?`<button class="secondary" onclick="removeDeliveryPartner('${u.id}')">Remove Delivery Role</button>`:""}
-   </div>`).join("");
+  sellerBox.innerHTML=pendingSellers.length?pendingSellers.map(u=>`<div class="list-item"><b>${safe(u.name)}</b><p>${safe(u.email)} | ${safe(u.phone)}</p><p>Shop: ${safe(u.shopName||"")}</p><p>Address: ${safe(u.shopAddress||"")}</p><button class="green" onclick="approveSeller('${u.id}')">Approve Seller</button> <button class="danger" onclick="rejectSeller('${u.id}')">Reject</button></div>`).join(""):'<div class="empty">कोई Pending Seller Application नहीं है।</div>';
+  userBox.innerHTML=users.map(u=>`<div class="list-item"><b>${safe(u.name||"नाम नहीं")}</b><p>${safe(u.email||"")} | Role: ${safe(u.role||"")}</p>${u.role==="customer"?`<button class="orange" onclick="makeDeliveryPartner('${u.id}')">Make Delivery Partner</button>`:""}${u.role==="delivery"?`<button class="secondary" onclick="removeDeliveryPartner('${u.id}')">Remove Delivery Role</button>`:""}</div>`).join("");
   const partnerBox=document.getElementById("adminDeliveryPartners");
-  partnerBox.innerHTML=deliveryPartners.length?deliveryPartners.map(u=>`
-   <div class="list-item"><b>${safe(u.name||"Delivery Partner")}</b>
-    <p>${safe(u.email||"")} | ${safe(u.phone||"")}</p>
-    <span class="status">Active Delivery Partner</span>
-   </div>`).join(""):'<div class="empty">अभी कोई Delivery Partner नहीं है। Registered Customer को Delivery Partner बनाया जा सकता है।</div>';
+  partnerBox.innerHTML=deliveryPartners.length?deliveryPartners.map(u=>`<div class="list-item"><b>${safe(u.name||"Delivery Partner")}</b><p>${safe(u.email||"")} | ${safe(u.phone||"")}</p><span class="status">Active Delivery Partner</span></div>`).join(""):'<div class="empty">अभी कोई Delivery Partner नहीं है।</div>';
   const productSnap=await getDocs(collection(db,"products"));
   const allProducts=productSnap.docs.map(d=>({id:d.id,...d.data()}));
   const pendingProducts=allProducts.filter(p=>p.status==="pending");
-  productBox.innerHTML=pendingProducts.length?pendingProducts.map(p=>`
-   <div class="list-item"><b>${safe(p.name)}</b>
-    <p>${money(p.price)} | Category: ${safe(p.category)}</p>
-    <p>Seller ID: ${safe(p.sellerId)}</p>
-    <button class="green" onclick="approveProduct('${p.id}')">Approve Product</button>
-    <button class="danger" onclick="rejectProduct('${p.id}')">Reject Product</button>
-   </div>`).join(""):'<div class="empty">कोई Pending Product नहीं है।</div>';
+  productBox.innerHTML=pendingProducts.length?pendingProducts.map(p=>`<div class="list-item"><b>${safe(p.name)}</b><p>${money(p.price)} | Category: ${safe(p.category)}</p><p>Seller ID: ${safe(p.sellerId)}</p><button class="green" onclick="approveProduct('${p.id}')">Approve Product</button> <button class="danger" onclick="rejectProduct('${p.id}')">Reject Product</button></div>`).join(""):'<div class="empty">कोई Pending Product नहीं है।</div>';
   await loadAdminOrders();
+  await loadAdminReturns();
  }catch(e){
   sellerBox.textContent="Admin Data लोड नहीं हुआ: "+errorText(e);
-  productBox.textContent="Data लोड नहीं हुआ।";
-  userBox.textContent="Data लोड नहीं हुआ।";
+  productBox.textContent="Data लोड नहीं हुआ।";userBox.textContent="Data लोड नहीं हुआ।";
  }
 }
-
 window.makeDeliveryPartner=async function(id){
  if(!confirm("क्या इस Customer को Delivery Partner बनाना चाहते हैं?"))return;
- try{
-  await updateDoc(doc(db,"users",id),{role:"delivery",deliveryApprovedAt:serverTimestamp()});
-  alert("अब यह User Delivery Partner बन गया है। वह अपने Account से दोबारा Login करे।");
-  await loadAdminData();
- }catch(e){alert("Delivery Partner नहीं बना: "+errorText(e))}
+ try{await updateDoc(doc(db,"users",id),{role:"delivery",deliveryApprovedAt:serverTimestamp()});alert("अब यह User Delivery Partner बन गया है।");await loadAdminData()}
+ catch(e){alert("Delivery Partner नहीं बना: "+errorText(e))}
 };
 window.removeDeliveryPartner=async function(id){
  if(!confirm("क्या इस User का Delivery Partner Role हटाना चाहते हैं?"))return;
- try{
-  await updateDoc(doc(db,"users",id),{role:"customer"});
-  alert("Delivery Partner Role हटा दिया गया।");await loadAdminData();
- }catch(e){alert("Role नहीं बदला: "+errorText(e))}
+ try{await updateDoc(doc(db,"users",id),{role:"customer"});alert("Delivery Partner Role हटा दिया गया।");await loadAdminData()}
+ catch(e){alert("Role नहीं बदला: "+errorText(e))}
 };
 window.approveSeller=async function(id){
  if(!confirm("इस Seller को Approve करना है?"))return;
- try{
-  await updateDoc(doc(db,"users",id),{role:"seller"});
-  alert("Seller Approved!");await loadAdminData();
- }catch(e){alert("Approval नहीं हुआ: "+errorText(e))}
+ try{await updateDoc(doc(db,"users",id),{role:"seller"});alert("Seller Approved!");await loadAdminData()}
+ catch(e){alert("Approval नहीं हुआ: "+errorText(e))}
 };
 window.rejectSeller=async function(id){
  if(!confirm("इस Seller Application को Reject करना है?"))return;
- try{
-  await updateDoc(doc(db,"users",id),{role:"seller_rejected"});
-  alert("Seller Application Reject कर दिया गया।");await loadAdminData();
- }catch(e){alert("Reject नहीं हुआ: "+errorText(e))}
+ try{await updateDoc(doc(db,"users",id),{role:"seller_rejected"});alert("Seller Application Reject कर दिया गया।");await loadAdminData()}
+ catch(e){alert("Reject नहीं हुआ: "+errorText(e))}
 };
 window.approveProduct=async function(id){
  if(!confirm("इस Product को Customer के लिए Active करना है?"))return;
- try{
-  await updateDoc(doc(db,"products",id),{status:"active",updatedAt:serverTimestamp()});
-  alert("Product Approved! अब Customer को दिखाई देगा।");await loadAdminData();
- }catch(e){alert("Product Approval नहीं हुआ: "+errorText(e))}
+ try{await updateDoc(doc(db,"products",id),{status:"active",updatedAt:serverTimestamp()});alert("Product Approved!");await loadAdminData()}
+ catch(e){alert("Product Approval नहीं हुआ: "+errorText(e))}
 };
 window.rejectProduct=async function(id){
  if(!confirm("इस Product को हटाना है?"))return;
- try{
-  await deleteDoc(doc(db,"products",id));
-  alert("Product हटा दिया गया।");await loadAdminData();
- }catch(e){alert("Product हट नहीं पाया: "+errorText(e))}
+ try{await deleteDoc(doc(db,"products",id));alert("Product हटा दिया गया।");await loadAdminData()}
+ catch(e){alert("Product हट नहीं पाया: "+errorText(e))}
 };
 window.resetPassword=async function(){
  const email=document.getElementById("loginEmail").value.trim()||auth.currentUser?.email;
  if(!email){alert("पहले Login Email लिखें।");return}
- try{
-  await sendPasswordResetEmail(auth,email);
-  alert("Password Reset Link Email पर भेज दिया गया है।");
- }catch(e){alert(errorText(e))}
+ try{await sendPasswordResetEmail(auth,email);alert("Password Reset Link Email पर भेज दिया गया है।")}
+ catch(e){alert(errorText(e))}
 };
 window.logoutUser=async function(){
- await signOut(auth);
- currentUserData=null;sellerProducts=[];editingSellerProductId=null;
- showPage("welcome");
+ await signOut(auth);currentUserData=null;sellerProducts=[];editingSellerProductId=null;showPage("welcome");
 };
 
 // CUSTOMER PLACE ORDER - COD
@@ -1002,14 +700,9 @@ window.placeOrder=async function(){
  const phone=document.getElementById("checkoutPhone").value.trim();
  const address=document.getElementById("checkoutAddress").value.trim();
  const payment=document.getElementById("checkoutPayment").value;
- if(!name||!phone||!address){
-  message("checkoutMessage","नाम, मोबाइल और पूरा पता भरें।");return;
- }
- if(payment!=="COD"){
-  message("checkoutMessage","अभी केवल Cash on Delivery उपलब्ध है।");return;
- }
- const btn=document.getElementById("placeOrderBtn");
- btn.disabled=true;
+ if(!name||!phone||!address){message("checkoutMessage","नाम, मोबाइल और पूरा पता भरें।");return}
+ if(payment!=="COD"){message("checkoutMessage","अभी केवल Cash on Delivery उपलब्ध है।");return}
+ const btn=document.getElementById("placeOrderBtn");btn.disabled=true;
  try{
   const validItems=[];
   for(const item of cart){
@@ -1022,328 +715,325 @@ window.placeOrder=async function(){
    if(!p.sellerId)throw new Error((p.name||"Product")+" का Seller निर्धारित नहीं है।");
    validItems.push({productId:item.id,name:p.name,price:Number(p.price),qty:item.qty,sellerId:p.sellerId});
   }
-  const sellerGroups={};
-  validItems.forEach(item=>{
-   if(!sellerGroups[item.sellerId])sellerGroups[item.sellerId]=[];
-   sellerGroups[item.sellerId].push(item);
-  });
-  const batch=writeBatch(db);
-  const checkoutGroupId=doc(collection(db,"orders")).id;
+  const sellerGroups={};validItems.forEach(item=>{if(!sellerGroups[item.sellerId])sellerGroups[item.sellerId]=[];sellerGroups[item.sellerId].push(item)});
+  const batch=writeBatch(db),checkoutGroupId=doc(collection(db,"orders")).id;
   for(const sellerId of Object.keys(sellerGroups)){
-   const sellerItems=sellerGroups[sellerId];
-   const totalAmount=sellerItems.reduce((sum,item)=>sum+(item.price*item.qty),0);
+   const sellerItems=sellerGroups[sellerId],totalAmount=sellerItems.reduce((sum,item)=>sum+item.price*item.qty,0);
    const orderRef=doc(collection(db,"orders"));
    batch.set(orderRef,{
-    checkoutGroupId,customerId:auth.currentUser.uid,
-    customerName:name,customerEmail:auth.currentUser.email||"",
-    customerPhone:phone,sellerId,
+    checkoutGroupId,customerId:auth.currentUser.uid,customerName:name,
+    customerEmail:auth.currentUser.email||"",customerPhone:phone,sellerId,
     items:sellerItems.map(item=>({productId:item.productId,name:item.name,price:item.price,qty:item.qty})),
-    totalAmount,deliveryAddress:address,paymentMethod:"COD",
-    paymentStatus:"pending",status:"placed",
-    createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+    totalAmount,deliveryAddress:address,paymentMethod:"COD",paymentStatus:"pending",
+    status:"placed",createdAt:serverTimestamp(),updatedAt:serverTimestamp()
    });
   }
-  await batch.commit();
-  cart=[];saveLocal();
-  alert("🎉 आपका Order सफलतापूर्वक Place हो गया!");
-  openShopPage("orders");
- }catch(e){
-  message("checkoutMessage","Order नहीं हो पाया: "+errorText(e));
- }finally{btn.disabled=false}
+  await batch.commit();cart=[];saveLocal();alert("🎉 आपका Order सफलतापूर्वक Place हो गया!");openShopPage("orders");
+ }catch(e){message("checkoutMessage","Order नहीं हो पाया: "+errorText(e))}
+ finally{btn.disabled=false}
 };
 
-// CUSTOMER ORDER TRACKING DISPLAY
+// ORDER TRACKING
 function renderOrderTracking(status){
- if(status==="cancelled"){
-  return `<div class="tracking-cancelled">❌ यह Order Cancelled हो चुका है।</div>`;
- }
+ if(status==="cancelled")return '<div class="tracking-cancelled">❌ यह Order Cancelled हो चुका है।</div>';
  const currentIndex=orderStages.findIndex(s=>s.key===status);
  const safeIndex=currentIndex<0?0:currentIndex;
- const progress=currentIndex<0?0:(safeIndex/(orderStages.length-1))*100;
- return `<div class="tracking-box">
-  <div class="tracking-title">🚚 Order Tracking</div>
+ const progress=currentIndex<0?0:safeIndex/(orderStages.length-1)*100;
+ return `<div class="tracking-box"><div class="tracking-title">🚚 Order Tracking</div>
   <div class="tracking-progress"><div class="tracking-progress-fill" style="width:${progress}%"></div></div>
-  <div class="tracking-steps">
-   ${orderStages.map((stage,index)=>{
-    const done=index<safeIndex;
-    const current=index===safeIndex;
-    const cls=done?"done":current?"current":"";
-    const symbol=done?"✓":current?"●":String(index+1);
-    return `<div class="tracking-step ${cls}">
-     <div class="tracking-dot">${symbol}</div><small>${stage.label}</small>
-    </div>`;
-   }).join("")}
-  </div>
-  <div class="tracking-current"><b>वर्तमान स्थिति:</b> ${safe(orderLabels[status]||status||"Order Placed")}</div>
+  <div class="tracking-steps">${orderStages.map((stage,index)=>{
+   const done=index<safeIndex,current=index===safeIndex,cls=done?"done":current?"current":"",symbol=done?"✓":current?"●":String(index+1);
+   return `<div class="tracking-step ${cls}"><div class="tracking-dot">${symbol}</div><small>${stage.label}</small></div>`;
+  }).join("")}</div>
+  <div class="tracking-current"><b>वर्तमान स्थिति:</b> ${safe(orderLabels[status]||status||"Order Placed")}</div></div>`;
+}
+
+// RETURN HELPERS
+function timestampMillis(value){
+ if(!value)return 0;
+ if(typeof value.toMillis==="function")return value.toMillis();
+ if(value instanceof Date)return value.getTime();
+ if(typeof value.seconds==="number")return value.seconds*1000;
+ return 0;
+}
+function returnStatusHTML(order){
+ const status=order.returnStatus;
+ if(!status)return "";
+ const css={requested:"return-requested",approved:"return-approved",rejected:"return-rejected",refunded:"return-refunded"}[status]||"return-requested";
+ return `<div class="return-box"><b>↩️ Return / Refund Status</b><br>
+  <span class="return-status ${css}">${safe(returnLabels[status]||status)}</span>
+  ${order.returnReason?`<p><b>आपका कारण:</b> ${safe(order.returnReason)}</p>`:""}
+  ${status==="approved"?'<p class="muted">आपका Return Approve हो गया है। कृपया सामान वापस करने के लिए Seller / Support से संपर्क करें। सामान जाँचने के बाद नकद Refund दिया जाएगा।</p>':""}
+  ${status==="rejected"&&order.returnAdminNote?`<p><b>Admin का जवाब:</b> ${safe(order.returnAdminNote)}</p>`:""}
+  ${status==="refunded"?`<p class="muted">Admin ने Cash Refund Completed दर्ज किया है। Refund राशि: ${money(order.totalAmount)}</p>`:""}
+ </div>`;
+}
+function renderReturnRequest(order){
+ if(order.status!=="delivered")return "";
+ if(order.returnStatus)return returnStatusHTML(order);
+ const deliveredTime=timestampMillis(order.deliveredAt||order.updatedAt);
+ if(!deliveredTime)return '<div class="return-box"><span class="return-status return-expired">Return deadline जाँच उपलब्ध नहीं है</span></div>';
+ const deadline=deliveredTime+7*24*60*60*1000;
+ if(Date.now()>deadline)return '<div class="return-box"><span class="return-status return-expired">Return की 7 दिन की अवधि समाप्त हो गई।</span></div>';
+ const daysLeft=Math.max(0,Math.ceil((deadline-Date.now())/(24*60*60*1000)));
+ return `<div class="return-box">
+  <b>↩️ Product Return Request</b>
+  <p class="muted">Delivered होने के 7 दिन के अंदर Return Request भेज सकते हैं। लगभग ${daysLeft} दिन शेष।</p>
+  <label>Return करने का कारण</label>
+  <textarea id="returnReason_${order.id}" maxlength="500" placeholder="Product में क्या समस्या है? कारण लिखें (कम से कम 5 अक्षर)"></textarea>
+  <button class="full orange" onclick="requestOrderReturn('${order.id}')">Return Request भेजें</button>
  </div>`;
 }
 
-// CUSTOMER ORDER HISTORY + CANCEL + TRACKING
+// CUSTOMER ORDERS + RETURN
 async function loadCustomerOrders(){
- const box=document.getElementById("customerOrders");
- if(!box||!auth.currentUser)return;
+ const box=document.getElementById("customerOrders");if(!box||!auth.currentUser)return;
  box.textContent="Orders लोड हो रहे हैं...";
  try{
-  const q=query(collection(db,"orders"),where("customerId","==",auth.currentUser.uid));
-  const snap=await getDocs(q);
+  const snap=await getDocs(query(collection(db,"orders"),where("customerId","==",auth.currentUser.uid)));
   const orders=snap.docs.map(d=>({id:d.id,...d.data()}));
-  orders.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-  if(!orders.length){
-   box.innerHTML='<div class="empty">📦<br><br>अभी कोई Order नहीं है।</div>';return;
-  }
-  box.innerHTML=orders.map(o=>`
-   <div class="card">
-    <div class="row">
-     <b>Order #${safe(o.id.slice(0,8))}</b>
-     <span class="status">${safe(orderLabels[o.status]||o.status||"placed")}</span>
-    </div>
-    <p>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
-    <h3>${money(o.totalAmount)}</h3>
-    <p>Payment: ${safe(o.paymentMethod)}</p>
-    <p>Address: ${safe(o.deliveryAddress)}</p>
-    ${o.deliveryPartnerName?`<p>Delivery Partner: ${safe(o.deliveryPartnerName)}</p>`:""}
-    ${renderOrderTracking(o.status||"placed")}
-    ${o.status==="placed"?`
-     <button class="cancel-order-btn" onclick="cancelCustomerOrder('${o.id}')">✖ Order Cancel करें</button>
-     <p class="cancel-note">ऑर्डर Confirm होने से पहले ही Cancel किया जा सकता है।</p>
-    `:""}
-    <button class="full secondary" onclick="refreshCustomerOrders()">🔄 Refresh Order Status</button>
-   </div>
-  `).join("");
- }catch(e){
-  box.textContent="Orders लोड नहीं हुए: "+errorText(e);
- }
+  orders.sort((a,b)=>timestampMillis(b.createdAt)-timestampMillis(a.createdAt));
+  if(!orders.length){box.innerHTML='<div class="empty">📦<br><br>अभी कोई Order नहीं है।</div>';return}
+  box.innerHTML=orders.map(o=>`<div class="card">
+   <div class="row"><b>Order #${safe(o.id.slice(0,8))}</b><span class="status">${safe(orderLabels[o.status]||o.status||"placed")}</span></div>
+   <p>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
+   <h3>${money(o.totalAmount)}</h3><p>Payment: ${safe(o.paymentMethod)}</p><p>Address: ${safe(o.deliveryAddress)}</p>
+   ${o.deliveryPartnerName?`<p>Delivery Partner: ${safe(o.deliveryPartnerName)}</p>`:""}
+   ${renderOrderTracking(o.status||"placed")}
+   ${o.status==="placed"?`<button class="cancel-order-btn" onclick="cancelCustomerOrder('${o.id}')">✖ Order Cancel करें</button><p class="cancel-note">ऑर्डर Confirm होने से पहले ही Cancel किया जा सकता है।</p>`:""}
+   ${renderReturnRequest(o)}
+   <button class="full secondary" onclick="refreshCustomerOrders()">🔄 Refresh Order Status</button>
+  </div>`).join("");
+ }catch(e){box.textContent="Orders लोड नहीं हुए: "+errorText(e)}
 }
+
+// CUSTOMER RETURN REQUEST
+window.requestOrderReturn=async function(orderId){
+ if(!auth.currentUser){alert("पहले Login करें।");return}
+ const reason=document.getElementById("returnReason_"+orderId)?.value.trim()||"";
+ if(reason.length<5||reason.length>500){alert("Return का कारण 5 से 500 अक्षरों के बीच लिखें।");return}
+ if(!confirm("क्या आप इस Order के लिए Return Request भेजना चाहते हैं?"))return;
+ try{
+  const orderRef=doc(db,"orders",orderId),snap=await getDoc(orderRef);
+  if(!snap.exists()){alert("Order नहीं मिला।");return}
+  const o=snap.data();
+  if(o.customerId!==auth.currentUser.uid){alert("आप केवल अपना Order Return कर सकते हैं।");return}
+  if(o.status!=="delivered"){alert("केवल Delivered Order Return किया जा सकता है।");return}
+  if(o.returnStatus){alert("इस Order की Return Request पहले ही भेजी जा चुकी है।");await loadCustomerOrders();return}
+  const deliveredTime=timestampMillis(o.deliveredAt||o.updatedAt);
+  if(!deliveredTime||Date.now()>deliveredTime+7*24*60*60*1000){alert("Return की 7 दिन की अवधि समाप्त हो गई है।");await loadCustomerOrders();return}
+  await updateDoc(orderRef,{
+   returnStatus:"requested",returnReason:reason,
+   returnRequestedAt:serverTimestamp(),updatedAt:serverTimestamp()
+  });
+  alert("आपकी Return Request भेज दी गई है। Admin जाँच करके निर्णय लेगा।");
+  await loadCustomerOrders();
+ }catch(e){alert("Return Request नहीं भेजी गई: "+errorText(e))}
+};
 
 // CUSTOMER CANCEL ORDER
 window.cancelCustomerOrder=async function(orderId){
- if(!auth.currentUser){
-  alert("Order Cancel करने के लिए Login करें।");return;
- }
- const confirmed=confirm(
-  "क्या आप यह Order Cancel करना चाहते हैं?\n\nयह कार्रवाई वापस नहीं की जा सकेगी।"
- );
- if(!confirmed)return;
-
+ if(!auth.currentUser){alert("Order Cancel करने के लिए Login करें।");return}
+ if(!confirm("क्या आप यह Order Cancel करना चाहते हैं?\n\nयह कार्रवाई वापस नहीं की जा सकेगी।"))return;
  try{
-  const orderRef=doc(db,"orders",orderId);
-  const orderSnap=await getDoc(orderRef);
+  const orderRef=doc(db,"orders",orderId),snap=await getDoc(orderRef);
+  if(!snap.exists()){alert("यह Order नहीं मिला।");await loadCustomerOrders();return}
+  const o=snap.data();
+  if(o.customerId!==auth.currentUser.uid){alert("आप केवल अपना Order Cancel कर सकते हैं।");return}
+  if(o.status!=="placed"){alert("यह Order अब Cancel नहीं किया जा सकता।");await loadCustomerOrders();return}
+  await updateDoc(orderRef,{status:"cancelled",updatedAt:serverTimestamp()});
+  alert("आपका Order सफलतापूर्वक Cancel हो गया।");await loadCustomerOrders();
+ }catch(e){console.error(e);alert("Order Cancel नहीं हुआ: "+errorText(e))}
+};
+window.refreshCustomerOrders=async function(){await loadCustomerOrders()};
 
-  if(!orderSnap.exists()){
-   alert("यह Order नहीं मिला।");
-   await loadCustomerOrders();
-   return;
-  }
-
-  const orderData=orderSnap.data();
-
-  if(orderData.customerId!==auth.currentUser.uid){
-   alert("आप केवल अपना Order Cancel कर सकते हैं।");
-   return;
-  }
-
-  if(orderData.status!=="placed"){
-   alert("यह Order अब Cancel नहीं किया जा सकता। इसकी वर्तमान स्थिति: "+
-    (orderLabels[orderData.status]||orderData.status));
-   await loadCustomerOrders();
-   return;
-  }
-
-  await updateDoc(orderRef,{
-   status:"cancelled",
-   updatedAt:serverTimestamp()
+// ADMIN RETURN REQUESTS
+async function loadAdminReturns(){
+ const box=document.getElementById("adminReturns");if(!box)return;
+ box.textContent="Return Requests लोड हो रही हैं...";
+ try{
+  const snap=await getDocs(collection(db,"orders"));
+  const orders=snap.docs.map(d=>({id:d.id,...d.data()})).filter(o=>["requested","approved","rejected","refunded"].includes(o.returnStatus));
+  orders.sort((a,b)=>{
+   const priority={requested:0,approved:1,rejected:2,refunded:3};
+   return (priority[a.returnStatus]??9)-(priority[b.returnStatus]??9)||timestampMillis(b.returnRequestedAt)-timestampMillis(a.returnRequestedAt);
   });
+  if(!orders.length){box.innerHTML='<div class="empty">अभी कोई Return Request नहीं है।</div>';return}
+  box.innerHTML=orders.map(o=>`
+   <div class="card">
+    <div class="row"><b>Order #${safe(o.id.slice(0,8))}</b><span class="status">${safe(returnLabels[o.returnStatus]||o.returnStatus)}</span></div>
+    <p><b>Customer:</b> ${safe(o.customerName||"")}</p>
+    <p><b>Mobile:</b> ${safe(o.customerPhone||"")}</p>
+    <p><b>Address:</b> ${safe(o.deliveryAddress||"")}</p>
+    <p><b>Return Reason:</b> ${safe(o.returnReason||"")}</p>
+    <p><b>Products:</b><br>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
+    <h3>Refund Amount: ${money(o.totalAmount)}</h3>
+    ${o.returnStatus==="requested"?`
+     <button class="full green" onclick="reviewReturnRequest('${o.id}','approved')">✅ Approve Return</button>
+     <button class="full danger" onclick="reviewReturnRequest('${o.id}','rejected')">❌ Reject Return</button>
+    `:""}
+    ${o.returnStatus==="approved"?`
+     <div class="message">सामान वापस मिलने और जाँचने के बाद ही Cash Refund करें।</div>
+     <button class="full green" onclick="completeCashRefund('${o.id}')">💵 Cash Refund Completed</button>
+    `:""}
+    ${o.returnStatus==="rejected"&&o.returnAdminNote?`<p><b>Reject Reason:</b> ${safe(o.returnAdminNote)}</p>`:""}
+    ${o.returnStatus==="refunded"?`<p class="return-status return-refunded">नकद Refund Completed</p>`:""}
+   </div>`).join("");
+ }catch(e){box.textContent="Return Requests लोड नहीं हुईं: "+errorText(e)}
+}
+window.loadAdminReturns=loadAdminReturns;
 
-  alert("आपका Order सफलतापूर्वक Cancel हो गया।");
-  await loadCustomerOrders();
-
- }catch(e){
-  console.error("Customer order cancellation error:",e);
-  alert("Order Cancel नहीं हुआ: "+errorText(e)+
-   "\n\nयदि Permission Denied आ रहा है तो Firestore Rules में Customer Cancellation की अनुमति जोड़नी होगी।");
+window.reviewReturnRequest=async function(orderId,decision){
+ if(!["approved","rejected"].includes(decision))return;
+ let note="";
+ if(decision==="rejected"){
+  note=prompt("Return Reject करने का कारण लिखें:")||"";
+  if(note.trim().length<5){alert("Reject करने का कारण कम से कम 5 अक्षर लिखें।");return}
  }
+ const action=decision==="approved"?"Approve":"Reject";
+ if(!confirm("क्या आप यह Return Request "+action+" करना चाहते हैं?"))return;
+ try{
+  const ref=doc(db,"orders",orderId),snap=await getDoc(ref);
+  if(!snap.exists()){alert("Order नहीं मिला।");return}
+  if(snap.data().returnStatus!=="requested"){alert("यह Request अब Pending नहीं है।");await loadAdminReturns();return}
+  const update={
+   returnStatus:decision,returnReviewedAt:serverTimestamp(),updatedAt:serverTimestamp()
+  };
+  if(decision==="rejected")update.returnAdminNote=note.trim();
+  await updateDoc(ref,update);
+  alert(decision==="approved"?"Return Request Approve हो गई।":"Return Request Reject हो गई।");
+  await loadAdminReturns();
+ }catch(e){alert("Return Status Update नहीं हुआ: "+errorText(e))}
 };
 
-window.refreshCustomerOrders=async function(){
- await loadCustomerOrders();
+window.completeCashRefund=async function(orderId){
+ const ok=confirm("महत्वपूर्ण पुष्टि:\n\nक्या सामान ग्राहक से वापस मिल गया है और जाँच लिया गया है?\nक्या ग्राहक को ₹ की पूरी Refund राशि नकद दे दी गई है?\n\nकेवल नकद भुगतान वास्तव में करने के बाद YES करें।");
+ if(!ok)return;
+ try{
+  const ref=doc(db,"orders",orderId),snap=await getDoc(ref);
+  if(!snap.exists()){alert("Order नहीं मिला।");return}
+  if(snap.data().returnStatus!=="approved"){alert("केवल Approved Return पर Cash Refund किया जा सकता है।");return}
+  await updateDoc(ref,{
+   returnStatus:"refunded",
+   cashRefundedAt:serverTimestamp(),
+   cashRefundedBy:auth.currentUser.uid,
+   updatedAt:serverTimestamp()
+  });
+  alert("Cash Refund Completed दर्ज कर दिया गया।");
+  await loadAdminReturns();
+ }catch(e){alert("Cash Refund Status Update नहीं हुआ: "+errorText(e))}
 };
 
 // SELLER ORDER HISTORY
 async function loadSellerOrders(){
- const box=document.getElementById("sellerOrders");
- if(!box)return;
+ const box=document.getElementById("sellerOrders");if(!box)return;
  try{
-  const q=query(collection(db,"orders"),where("sellerId","==",auth.currentUser.uid));
-  const snap=await getDocs(q);
+  const snap=await getDocs(query(collection(db,"orders"),where("sellerId","==",auth.currentUser.uid)));
   const orders=snap.docs.map(d=>({id:d.id,...d.data()}));
-  orders.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-  if(!orders.length){
-   box.innerHTML='<div class="empty">अभी कोई Order नहीं आया है।</div>';return;
-  }
-  box.innerHTML=orders.map(o=>`
-   <div class="card">
-    <div class="row"><b>Order #${safe(o.id.slice(0,8))}</b>
-     <span class="status">${safe(orderLabels[o.status]||o.status)}</span></div>
-    <p>Customer: ${safe(o.customerName)}</p>
-    <p>Mobile: ${safe(o.customerPhone)}</p>
-    <p>Address: ${safe(o.deliveryAddress)}</p>
-    <p>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
-    <h3>${money(o.totalAmount)}</h3>
-    ${o.deliveryPartnerName?`<p>Delivery Partner: ${safe(o.deliveryPartnerName)}</p>`:""}
-   </div>`).join("");
+  orders.sort((a,b)=>timestampMillis(b.createdAt)-timestampMillis(a.createdAt));
+  if(!orders.length){box.innerHTML='<div class="empty">अभी कोई Order नहीं आया है।</div>';return}
+  box.innerHTML=orders.map(o=>`<div class="card">
+   <div class="row"><b>Order #${safe(o.id.slice(0,8))}</b><span class="status">${safe(orderLabels[o.status]||o.status)}</span></div>
+   <p>Customer: ${safe(o.customerName)}</p><p>Mobile: ${safe(o.customerPhone)}</p><p>Address: ${safe(o.deliveryAddress)}</p>
+   <p>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p><h3>${money(o.totalAmount)}</h3>
+   ${o.deliveryPartnerName?`<p>Delivery Partner: ${safe(o.deliveryPartnerName)}</p>`:""}
+  </div>`).join("");
  }catch(e){box.textContent="Seller Orders Error: "+errorText(e)}
 }
 
-// ADMIN ALL ORDERS + ASSIGNMENT
+// ADMIN ALL ORDERS
 async function loadAdminOrders(){
- const box=document.getElementById("adminOrders");
- if(!box)return;
+ const box=document.getElementById("adminOrders");if(!box)return;
  try{
   const snap=await getDocs(collection(db,"orders"));
   const orders=snap.docs.map(d=>({id:d.id,...d.data()}));
-  orders.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-  if(!orders.length){
-   box.innerHTML='<div class="empty">अभी कोई Order नहीं आया है।</div>';return;
-  }
+  orders.sort((a,b)=>timestampMillis(b.createdAt)-timestampMillis(a.createdAt));
+  if(!orders.length){box.innerHTML='<div class="empty">अभी कोई Order नहीं आया है।</div>';return}
   box.innerHTML=orders.map(o=>{
-   const partnerOptions=deliveryPartners.map(p=>
-    `<option value="${safe(p.id)}" ${o.deliveryPartnerId===p.id?"selected":""}>${safe(p.name||p.email||p.id)}</option>`
-   ).join("");
-   return `<div class="card">
-    <b>Order #${safe(o.id.slice(0,8))}</b>
-    <span class="status">${safe(orderLabels[o.status]||o.status)}</span>
-    <p>Customer: ${safe(o.customerName)}</p>
-    <p>Mobile: ${safe(o.customerPhone)}</p>
-    <p>Seller ID: ${safe(o.sellerId)}</p>
-    <p>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
-    <h3>${money(o.totalAmount)}</h3>
-    <p>Address: ${safe(o.deliveryAddress)}</p>
-    <label>Order Status</label>
-    <select id="status_${o.id}">
-     ${["placed","confirmed","packed","shipped","picked_up","out_for_delivery","delivered","cancelled"].map(s=>
-      `<option value="${s}" ${o.status===s?"selected":""}>${orderLabels[s]}</option>`
-     ).join("")}
+   const partnerOptions=deliveryPartners.map(p=>`<option value="${safe(p.id)}" ${o.deliveryPartnerId===p.id?"selected":""}>${safe(p.name||p.email||p.id)}</option>`).join("");
+   return `<div class="card"><b>Order #${safe(o.id.slice(0,8))}</b> <span class="status">${safe(orderLabels[o.status]||o.status)}</span>
+    <p>Customer: ${safe(o.customerName)}</p><p>Mobile: ${safe(o.customerPhone)}</p><p>Seller ID: ${safe(o.sellerId)}</p>
+    <p>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p><h3>${money(o.totalAmount)}</h3><p>Address: ${safe(o.deliveryAddress)}</p>
+    <label>Order Status</label><select id="status_${o.id}">
+     ${["placed","confirmed","packed","shipped","picked_up","out_for_delivery","delivered","cancelled"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${orderLabels[s]}</option>`).join("")}
     </select>
     <button class="full green" onclick="updateOrderStatus('${o.id}')">Update Order Status</button>
-    <hr>
-    <label>🛵 Delivery Partner Assign करें</label>
-    <select id="partner_${o.id}">
-     <option value="">Delivery Partner चुनें</option>${partnerOptions}
-    </select>
+    <hr><label>🛵 Delivery Partner Assign करें</label>
+    <select id="partner_${o.id}"><option value="">Delivery Partner चुनें</option>${partnerOptions}</select>
     <button class="full orange" onclick="assignDeliveryPartner('${o.id}')">Assign Delivery Partner</button>
     ${o.deliveryPartnerName?`<p>Assigned Partner: <b>${safe(o.deliveryPartnerName)}</b></p>`:"<p class='muted'>अभी Delivery Partner Assign नहीं हुआ है।</p>"}
    </div>`;
   }).join("");
  }catch(e){box.textContent="Admin Orders Error: "+errorText(e)}
 }
-
 window.assignDeliveryPartner=async function(orderId){
- const select=document.getElementById("partner_"+orderId);
- const partnerId=select?.value;
+ const partnerId=document.getElementById("partner_"+orderId)?.value;
  if(!partnerId){alert("पहले Delivery Partner चुनें।");return}
  const partner=deliveryPartners.find(p=>p.id===partnerId);
- if(!partner){alert("Delivery Partner नहीं मिला। Admin Dashboard Refresh करें।");return}
+ if(!partner){alert("Delivery Partner नहीं मिला।");return}
  if(!confirm("इस Order को "+(partner.name||partner.email)+" को Assign करना है?"))return;
  try{
-  const orderRef=doc(db,"orders",orderId);
-  const orderSnap=await getDoc(orderRef);
-  if(!orderSnap.exists()){alert("Order नहीं मिला।");return}
-  const orderData=orderSnap.data();
-  if(orderData.status==="delivered"||orderData.status==="cancelled"){
-   alert("Delivered या Cancelled Order Assign नहीं किया जा सकता।");return;
-  }
-  const updateData={
-   deliveryPartnerId:partnerId,
-   deliveryPartnerName:partner.name||partner.email||"Delivery Partner",
-   updatedAt:serverTimestamp()
-  };
-  if(orderData.status==="placed")updateData.status="confirmed";
-  await updateDoc(orderRef,updateData);
-  alert("Delivery Partner सफलतापूर्वक Assign हो गया!");
-  await loadAdminOrders();
+  const ref=doc(db,"orders",orderId),snap=await getDoc(ref);
+  if(!snap.exists()){alert("Order नहीं मिला।");return}
+  const o=snap.data();
+  if(o.status==="delivered"||o.status==="cancelled"){alert("Delivered या Cancelled Order Assign नहीं किया जा सकता।");return}
+  const update={deliveryPartnerId:partnerId,deliveryPartnerName:partner.name||partner.email||"Delivery Partner",updatedAt:serverTimestamp()};
+  if(o.status==="placed")update.status="confirmed";
+  await updateDoc(ref,update);alert("Delivery Partner सफलतापूर्वक Assign हो गया!");await loadAdminOrders();
  }catch(e){alert("Delivery Partner Assign नहीं हुआ: "+errorText(e))}
 };
-
 window.updateOrderStatus=async function(id){
- const select=document.getElementById("status_"+id);
- if(!select)return;
+ const select=document.getElementById("status_"+id);if(!select)return;
  try{
-  await updateDoc(doc(db,"orders",id),{status:select.value,updatedAt:serverTimestamp()});
-  alert("Order Status Update हो गया।");
-  await loadAdminOrders();
+  const newStatus=select.value,update={status:newStatus,updatedAt:serverTimestamp()};
+  if(newStatus==="delivered")update.deliveredAt=serverTimestamp();
+  await updateDoc(doc(db,"orders",id),update);
+  alert("Order Status Update हो गया।");await loadAdminOrders();
  }catch(e){alert("Status Update नहीं हुआ: "+errorText(e))}
 };
 
-// DELIVERY PARTNER DASHBOARD
+// DELIVERY PARTNER
 async function loadDeliveryOrders(){
- const activeBox=document.getElementById("deliveryOrders");
- const historyBox=document.getElementById("deliveryHistory");
+ const activeBox=document.getElementById("deliveryOrders"),historyBox=document.getElementById("deliveryHistory");
  if(!activeBox||!historyBox||!auth.currentUser)return;
- activeBox.textContent="Assigned Orders लोड हो रहे हैं...";
- historyBox.textContent="History लोड हो रही है...";
+ activeBox.textContent="Assigned Orders लोड हो रहे हैं...";historyBox.textContent="History लोड हो रही है...";
  try{
-  const q=query(collection(db,"orders"),where("deliveryPartnerId","==",auth.currentUser.uid));
-  const snap=await getDocs(q);
+  const snap=await getDocs(query(collection(db,"orders"),where("deliveryPartnerId","==",auth.currentUser.uid)));
   const orders=snap.docs.map(d=>({id:d.id,...d.data()}));
-  orders.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+  orders.sort((a,b)=>timestampMillis(b.createdAt)-timestampMillis(a.createdAt));
   const active=orders.filter(o=>o.status!=="delivered"&&o.status!=="cancelled");
   const history=orders.filter(o=>o.status==="delivered"||o.status==="cancelled");
-  if(!active.length){
-   activeBox.innerHTML='<div class="empty">📦<br><br>अभी कोई Active Assigned Order नहीं है।</div>';
-  }else{
-   activeBox.innerHTML=active.map(o=>{
-    let nextStatus="",nextLabel="";
-    if(o.status==="confirmed"||o.status==="packed"||o.status==="shipped"){
-     nextStatus="picked_up";nextLabel="📦 Picked Up";
-    }else if(o.status==="picked_up"){
-     nextStatus="out_for_delivery";nextLabel="🚚 Out for Delivery";
-    }else if(o.status==="out_for_delivery"){
-     nextStatus="delivered";nextLabel="✅ Delivered";
-    }
-    return `<div class="card">
-     <div class="row"><b>Order #${safe(o.id.slice(0,8))}</b>
-      <span class="status">${safe(orderLabels[o.status]||o.status)}</span></div>
-     <p>Customer: <b>${safe(o.customerName)}</b></p>
-     <p>Mobile: <b>${safe(o.customerPhone)}</b></p>
-     <p>Delivery Address: ${safe(o.deliveryAddress)}</p>
-     <p>Items: ${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
-     <h3>${money(o.totalAmount)}</h3>
-     <p>Payment: ${safe(o.paymentMethod||"COD")}</p>
-     ${nextStatus?`<button class="full green" onclick="updateDeliveryStatus('${o.id}','${nextStatus}')">${nextLabel}</button>`:`<p class="muted">इस Order का अगला Status Admin द्वारा Update किया जाएगा।</p>`}
-    </div>`;
-   }).join("");
-  }
-  if(!history.length){
-   historyBox.innerHTML='<div class="empty">अभी Delivery History खाली है।</div>';
-  }else{
-   historyBox.innerHTML=history.map(o=>`
-    <div class="list-item">
-     <div class="row"><b>Order #${safe(o.id.slice(0,8))}</b>
-      <span class="status">${safe(orderLabels[o.status]||o.status)}</span></div>
-     <p>${safe(o.customerName)} | ${money(o.totalAmount)}</p>
-     <p class="muted">${safe(o.deliveryAddress)}</p>
-    </div>`).join("");
-  }
- }catch(e){
-  activeBox.textContent="Delivery Orders Error: "+errorText(e);
-  historyBox.textContent="Delivery History लोड नहीं हुई।";
- }
+  if(!active.length)activeBox.innerHTML='<div class="empty">📦<br><br>अभी कोई Active Assigned Order नहीं है।</div>';
+  else activeBox.innerHTML=active.map(o=>{
+   let nextStatus="",nextLabel="";
+   if(["confirmed","packed","shipped"].includes(o.status)){nextStatus="picked_up";nextLabel="📦 Picked Up"}
+   else if(o.status==="picked_up"){nextStatus="out_for_delivery";nextLabel="🚚 Out for Delivery"}
+   else if(o.status==="out_for_delivery"){nextStatus="delivered";nextLabel="✅ Delivered"}
+   return `<div class="card"><div class="row"><b>Order #${safe(o.id.slice(0,8))}</b><span class="status">${safe(orderLabels[o.status]||o.status)}</span></div>
+    <p>Customer: <b>${safe(o.customerName)}</b></p><p>Mobile: <b>${safe(o.customerPhone)}</b></p>
+    <p>Delivery Address: ${safe(o.deliveryAddress)}</p><p>Items: ${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
+    <h3>${money(o.totalAmount)}</h3><p>Payment: ${safe(o.paymentMethod||"COD")}</p>
+    ${nextStatus?`<button class="full green" onclick="updateDeliveryStatus('${o.id}','${nextStatus}')">${nextLabel}</button>`:`<p class="muted">इस Order का अगला Status Admin द्वारा Update किया जाएगा।</p>`}
+   </div>`;
+  }).join("");
+  if(!history.length)historyBox.innerHTML='<div class="empty">अभी Delivery History खाली है।</div>';
+  else historyBox.innerHTML=history.map(o=>`<div class="list-item"><div class="row"><b>Order #${safe(o.id.slice(0,8))}</b><span class="status">${safe(orderLabels[o.status]||o.status)}</span></div><p>${safe(o.customerName)} | ${money(o.totalAmount)}</p><p class="muted">${safe(o.deliveryAddress)}</p></div>`).join("");
+ }catch(e){activeBox.textContent="Delivery Orders Error: "+errorText(e);historyBox.textContent="Delivery History लोड नहीं हुई।"}
 }
-
 window.updateDeliveryStatus=async function(orderId,newStatus){
  const labels={picked_up:"Picked Up",out_for_delivery:"Out for Delivery",delivered:"Delivered"};
+ if(!labels[newStatus])return;
  if(!confirm("Order Status "+labels[newStatus]+" करना है?"))return;
  try{
-  const orderRef=doc(db,"orders",orderId);
-  await updateDoc(orderRef,{status:newStatus,updatedAt:serverTimestamp()});
-  alert("Order Status "+labels[newStatus]+" हो गया!");
-  await loadDeliveryOrders();
+  const update={status:newStatus,updatedAt:serverTimestamp()};
+  if(newStatus==="delivered")update.deliveredAt=serverTimestamp();
+  await updateDoc(doc(db,"orders",orderId),update);
+  alert("Order Status "+labels[newStatus]+" हो गया!");await loadDeliveryOrders();
  }catch(e){alert("Status Update नहीं हुआ: "+errorText(e))}
 };
 
 onAuthStateChanged(auth,user=>{
- if(user)openDashboard(user);
- else showPage("welcome");
+ if(user)openDashboard(user);else showPage("welcome");
 });
 </script>
 </body>
