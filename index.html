@@ -1038,5 +1038,12 @@ onAuthStateChanged(auth,user=>{
  if(user)openDashboard(user);else showPage("welcome");
 });
 </script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
 </body>
 </html>
