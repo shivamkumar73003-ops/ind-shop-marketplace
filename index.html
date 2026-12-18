@@ -239,17 +239,30 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
  <button class="full danger" onclick="logoutUser()">Logout</button>
 </section>
 
-<!-- DELIVERY -->
-<section id="delivery" class="card hidden">
- <h2>🛵 Delivery Dashboard</h2>
- <p id="deliveryName"></p>
- <div class="menu">
-  <div>📦<strong>Assigned Orders</strong></div>
-  <div>🚚<strong>My Deliveries</strong></div>
-  <div>💰<strong>Earnings</strong></div>
-  <div>📋<strong>History</strong></div>
+<!-- DELIVERY PARTNER -->
+<section id="delivery" class="hidden page-content">
+ <div class="card">
+  <h2>🛵 Delivery Partner Dashboard</h2>
+  <p id="deliveryName"></p>
+  <div class="menu">
+   <div>📦<strong>Assigned Orders</strong></div>
+   <div>🚚<strong>My Deliveries</strong></div>
+   <div>📋<strong>Delivery History</strong></div>
+  </div>
+  <p class="muted">यहाँ तुम्हें Admin द्वारा Assign किए गए Orders दिखाई देंगे।</p>
+  <button class="full secondary" onclick="loadDeliveryOrders()">🔄 Refresh Orders</button>
  </div>
- <p class="muted">Delivery सुविधाएँ अगले चरण में जोड़ी जाएँगी।</p>
+
+ <div class="card">
+  <h3>📦 मेरे Assigned Orders</h3>
+  <div id="deliveryOrders">Orders लोड हो रहे हैं...</div>
+ </div>
+
+ <div class="card">
+  <h3>✅ Delivered Orders</h3>
+  <div id="deliveryHistory">History लोड हो रही है...</div>
+ </div>
+
  <button class="full danger" onclick="logoutUser()">Logout</button>
 </section>
 
@@ -264,6 +277,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
    <div>🛍️<strong>Product Approval</strong></div>
    <div>📦<strong>All Products</strong></div>
    <div>🧾<strong>All Orders</strong></div>
+   <div>🛵<strong>Delivery Partners</strong></div>
   </div>
  </div>
 
@@ -278,12 +292,17 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
  </div>
 
  <div class="card">
-  <h3>👥 Registered Users</h3>
+  <h3>👥 Registered Users और Delivery Partners</h3>
   <div id="adminUsers">लोड हो रहा है...</div>
  </div>
 
  <div class="card">
-  <h3>📦 All Customer Orders</h3>
+  <h3>🛵 Delivery Partners</h3>
+  <div id="adminDeliveryPartners">Delivery Partners लोड हो रहे हैं...</div>
+ </div>
+
+ <div class="card">
+  <h3>📦 All Customer Orders और Assignment</h3>
   <div id="adminOrders">Orders लोड हो रहे हैं...</div>
  </div>
 
@@ -333,6 +352,7 @@ const pages=["welcome","login","register","pending","rejected","customer","selle
 let products=[];
 let selectedCategory="सभी";
 let currentUserData=null;
+let deliveryPartners=[];
 
 const categories=[
  {name:"सभी",icon:"🛍️"},
@@ -483,6 +503,7 @@ async function openDashboard(user){
   }else if(data.role==="delivery"){
    showPage("delivery");
    document.getElementById("deliveryName").textContent="स्वागत है, "+(data.name||user.email);
+   await loadDeliveryOrders();
 
   }else if(data.role==="admin"){
    showPage("admin");
@@ -651,24 +672,18 @@ window.openShopPage=function(page){
   content.innerHTML=`
    <div class="card">
     <h3>📦 Delivery Details</h3>
-
     <label>Customer Name</label>
     <input id="checkoutName" value="${safe(currentUserData?.name||"")}">
-
     <label>Mobile Number</label>
     <input id="checkoutPhone" type="tel" value="${safe(currentUserData?.phone||"")}">
-
     <label>पूरा Delivery Address</label>
     <textarea id="checkoutAddress" placeholder="मकान नंबर, गाँव, शहर, जिला, पिन कोड"></textarea>
-
     <label>Payment Method</label>
     <select id="checkoutPayment">
      <option value="COD">Cash on Delivery (COD)</option>
     </select>
-
     <hr>
     <h3>Order Total: ${money(total)}</h3>
-
     <button class="full green" id="placeOrderBtn" onclick="placeOrder()">Confirm Order</button>
     <div id="checkoutMessage"></div>
    </div>`;
@@ -810,6 +825,8 @@ async function loadAdminData(){
   const userSnap=await getDocs(collection(db,"users"));
   const users=userSnap.docs.map(d=>({id:d.id,...d.data()}));
 
+  deliveryPartners=users.filter(u=>u.role==="delivery");
+
   const pendingSellers=users.filter(u=>u.role==="seller_pending");
   sellerBox.innerHTML=pendingSellers.length?pendingSellers.map(u=>`
    <div class="list-item">
@@ -826,8 +843,19 @@ async function loadAdminData(){
    <div class="list-item">
     <b>${safe(u.name||"नाम नहीं")}</b>
     <p>${safe(u.email||"")} | Role: ${safe(u.role||"")}</p>
+    ${u.role==="customer"?`<button class="orange" onclick="makeDeliveryPartner('${u.id}')">Make Delivery Partner</button>`:""}
+    ${u.role==="delivery"?`<button class="secondary" onclick="removeDeliveryPartner('${u.id}')">Remove Delivery Role</button>`:""}
    </div>
   `).join("");
+
+  const partnerBox=document.getElementById("adminDeliveryPartners");
+  partnerBox.innerHTML=deliveryPartners.length?deliveryPartners.map(u=>`
+   <div class="list-item">
+    <b>${safe(u.name||"Delivery Partner")}</b>
+    <p>${safe(u.email||"")} | ${safe(u.phone||"")}</p>
+    <span class="status">Active Delivery Partner</span>
+   </div>
+  `).join(""):'<div class="empty">अभी कोई Delivery Partner नहीं है। Registered Customer को Delivery Partner बनाया जा सकता है।</div>';
 
   const productSnap=await getDocs(collection(db,"products"));
   const allProducts=productSnap.docs.map(d=>({id:d.id,...d.data()}));
@@ -851,6 +879,33 @@ async function loadAdminData(){
   userBox.textContent="Data लोड नहीं हुआ।";
  }
 }
+
+window.makeDeliveryPartner=async function(id){
+ if(!confirm("क्या इस Customer को Delivery Partner बनाना चाहते हैं?"))return;
+ try{
+  await updateDoc(doc(db,"users",id),{
+   role:"delivery",
+   deliveryApprovedAt:serverTimestamp()
+  });
+  alert("अब यह User Delivery Partner बन गया है। वह अपने Account से दोबारा Login करे।");
+  await loadAdminData();
+ }catch(e){
+  alert("Delivery Partner नहीं बना: "+errorText(e));
+ }
+};
+
+window.removeDeliveryPartner=async function(id){
+ if(!confirm("क्या इस User का Delivery Partner Role हटाना चाहते हैं?"))return;
+ try{
+  await updateDoc(doc(db,"users",id),{
+   role:"customer"
+  });
+  alert("Delivery Partner Role हटा दिया गया।");
+  await loadAdminData();
+ }catch(e){
+  alert("Role नहीं बदला: "+errorText(e));
+ }
+};
 
 window.approveSeller=async function(id){
  if(!confirm("इस Seller को Approve करना है?"))return;
@@ -941,11 +996,9 @@ window.placeOrder=async function(){
  btn.disabled=true;
 
  try{
-
   const validItems=[];
 
   for(const item of cart){
-
    const productSnap=await getDoc(doc(db,"products",item.id));
 
    if(!productSnap.exists()){
@@ -980,11 +1033,8 @@ window.placeOrder=async function(){
   }
 
   const sellerGroups={};
-
   validItems.forEach(item=>{
-   if(!sellerGroups[item.sellerId]){
-    sellerGroups[item.sellerId]=[];
-   }
+   if(!sellerGroups[item.sellerId])sellerGroups[item.sellerId]=[];
    sellerGroups[item.sellerId].push(item);
   });
 
@@ -992,13 +1042,8 @@ window.placeOrder=async function(){
   const checkoutGroupId=doc(collection(db,"orders")).id;
 
   for(const sellerId of Object.keys(sellerGroups)){
-
    const sellerItems=sellerGroups[sellerId];
-
-   const totalAmount=sellerItems.reduce(
-    (sum,item)=>sum+(item.price*item.qty),0
-   );
-
+   const totalAmount=sellerItems.reduce((sum,item)=>sum+(item.price*item.qty),0);
    const orderRef=doc(collection(db,"orders"));
 
    batch.set(orderRef,{
@@ -1025,10 +1070,8 @@ window.placeOrder=async function(){
   }
 
   await batch.commit();
-
   cart=[];
   saveLocal();
-
   alert("🎉 आपका Order सफलतापूर्वक Place हो गया!");
   openShopPage("orders");
 
@@ -1045,27 +1088,15 @@ window.placeOrder=async function(){
 // ===============================
 
 async function loadCustomerOrders(){
-
  const box=document.getElementById("customerOrders");
  if(!box)return;
 
  try{
-
-  const q=query(
-   collection(db,"orders"),
-   where("customerId","==",auth.currentUser.uid)
-  );
-
+  const q=query(collection(db,"orders"),where("customerId","==",auth.currentUser.uid));
   const snap=await getDocs(q);
+  const orders=snap.docs.map(d=>({id:d.id,...d.data()}));
 
-  const orders=snap.docs.map(d=>({
-   id:d.id,...d.data()
-  }));
-
-  orders.sort((a,b)=>
-   (b.createdAt?.toMillis?.()||0)-
-   (a.createdAt?.toMillis?.()||0)
-  );
+  orders.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
 
   if(!orders.length){
    box.innerHTML='<div class="empty">📦<br><br>अभी कोई Order नहीं है।</div>';
@@ -1078,12 +1109,11 @@ async function loadCustomerOrders(){
      <b>Order #${safe(o.id.slice(0,8))}</b>
      <span class="status">${safe(o.status)}</span>
     </div>
-    <p>${(o.items||[]).map(i=>
-     safe(i.name)+" × "+safe(i.qty)
-    ).join("<br>")}</p>
+    <p>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
     <h3>${money(o.totalAmount)}</h3>
     <p>Payment: ${safe(o.paymentMethod)}</p>
     <p>Address: ${safe(o.deliveryAddress)}</p>
+    ${o.deliveryPartnerName?`<p>Delivery Partner: ${safe(o.deliveryPartnerName)}</p>`:""}
    </div>
   `).join("");
 
@@ -1098,27 +1128,15 @@ async function loadCustomerOrders(){
 // ===============================
 
 async function loadSellerOrders(){
-
  const box=document.getElementById("sellerOrders");
  if(!box)return;
 
  try{
-
-  const q=query(
-   collection(db,"orders"),
-   where("sellerId","==",auth.currentUser.uid)
-  );
-
+  const q=query(collection(db,"orders"),where("sellerId","==",auth.currentUser.uid));
   const snap=await getDocs(q);
+  const orders=snap.docs.map(d=>({id:d.id,...d.data()}));
 
-  const orders=snap.docs.map(d=>({
-   id:d.id,...d.data()
-  }));
-
-  orders.sort((a,b)=>
-   (b.createdAt?.toMillis?.()||0)-
-   (a.createdAt?.toMillis?.()||0)
-  );
+  orders.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
 
   if(!orders.length){
    box.innerHTML='<div class="empty">अभी कोई Order नहीं आया है।</div>';
@@ -1134,10 +1152,9 @@ async function loadSellerOrders(){
     <p>Customer: ${safe(o.customerName)}</p>
     <p>Mobile: ${safe(o.customerPhone)}</p>
     <p>Address: ${safe(o.deliveryAddress)}</p>
-    <p>${(o.items||[]).map(i=>
-     safe(i.name)+" × "+safe(i.qty)
-    ).join("<br>")}</p>
+    <p>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
     <h3>${money(o.totalAmount)}</h3>
+    ${o.deliveryPartnerName?`<p>Delivery Partner: ${safe(o.deliveryPartnerName)}</p>`:""}
    </div>
   `).join("");
 
@@ -1148,80 +1165,231 @@ async function loadSellerOrders(){
 
 
 // ===============================
-// ADMIN ALL ORDERS
+// ADMIN ALL ORDERS + ASSIGNMENT
 // ===============================
 
 async function loadAdminOrders(){
-
  const box=document.getElementById("adminOrders");
  if(!box)return;
 
  try{
-
   const snap=await getDocs(collection(db,"orders"));
+  const orders=snap.docs.map(d=>({id:d.id,...d.data()}));
 
-  const orders=snap.docs.map(d=>({
-   id:d.id,...d.data()
-  }));
-
-  orders.sort((a,b)=>
-   (b.createdAt?.toMillis?.()||0)-
-   (a.createdAt?.toMillis?.()||0)
-  );
+  orders.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
 
   if(!orders.length){
    box.innerHTML='<div class="empty">अभी कोई Order नहीं आया है।</div>';
    return;
   }
 
-  box.innerHTML=orders.map(o=>`
+  box.innerHTML=orders.map(o=>{
+   const partnerOptions=deliveryPartners.map(p=>
+    `<option value="${safe(p.id)}" ${o.deliveryPartnerId===p.id?"selected":""}>${safe(p.name||p.email||p.id)}</option>`
+   ).join("");
+
+   return `
    <div class="card">
     <b>Order #${safe(o.id.slice(0,8))}</b>
     <span class="status">${safe(o.status)}</span>
-
     <p>Customer: ${safe(o.customerName)}</p>
     <p>Mobile: ${safe(o.customerPhone)}</p>
     <p>Seller ID: ${safe(o.sellerId)}</p>
-
-    <p>${(o.items||[]).map(i=>
-     safe(i.name)+" × "+safe(i.qty)
-    ).join("<br>")}</p>
-
+    <p>${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
     <h3>${money(o.totalAmount)}</h3>
     <p>Address: ${safe(o.deliveryAddress)}</p>
 
     <label>Order Status</label>
     <select id="status_${o.id}">
-     ${["placed","confirmed","packed","shipped","delivered","cancelled"].map(s=>
+     ${["placed","confirmed","packed","shipped","picked_up","out_for_delivery","delivered","cancelled"].map(s=>
       `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`
      ).join("")}
     </select>
+    <button class="full green" onclick="updateOrderStatus('${o.id}')">Update Order Status</button>
 
-    <button class="full green" onclick="updateOrderStatus('${o.id}')">
-     Update Order Status
-    </button>
-   </div>
-  `).join("");
+    <hr>
+    <label>🛵 Delivery Partner Assign करें</label>
+    <select id="partner_${o.id}">
+     <option value="">Delivery Partner चुनें</option>
+     ${partnerOptions}
+    </select>
+    <button class="full orange" onclick="assignDeliveryPartner('${o.id}')">Assign Delivery Partner</button>
+    ${o.deliveryPartnerName?`<p>Assigned Partner: <b>${safe(o.deliveryPartnerName)}</b></p>`:"<p class='muted'>अभी Delivery Partner Assign नहीं हुआ है।</p>"}
+   </div>`;
+  }).join("");
 
  }catch(e){
   box.textContent="Admin Orders Error: "+errorText(e);
  }
 }
 
-window.updateOrderStatus=async function(id){
+window.assignDeliveryPartner=async function(orderId){
+ const select=document.getElementById("partner_"+orderId);
+ const partnerId=select?.value;
 
+ if(!partnerId){
+  alert("पहले Delivery Partner चुनें।");
+  return;
+ }
+
+ const partner=deliveryPartners.find(p=>p.id===partnerId);
+ if(!partner){
+  alert("Delivery Partner नहीं मिला। Admin Dashboard Refresh करें।");
+  return;
+ }
+
+ if(!confirm("इस Order को "+(partner.name||partner.email)+" को Assign करना है?"))return;
+
+ try{
+  const orderRef=doc(db,"orders",orderId);
+  const orderSnap=await getDoc(orderRef);
+  if(!orderSnap.exists()){
+   alert("Order नहीं मिला।");return;
+  }
+
+  const orderData=orderSnap.data();
+  if(orderData.status==="delivered"||orderData.status==="cancelled"){
+   alert("Delivered या Cancelled Order Assign नहीं किया जा सकता।");
+   return;
+  }
+
+  const updateData={
+   deliveryPartnerId:partnerId,
+   deliveryPartnerName:partner.name||partner.email||"Delivery Partner",
+   updatedAt:serverTimestamp()
+  };
+
+  if(orderData.status==="placed"){
+   updateData.status="confirmed";
+  }
+
+  await updateDoc(orderRef,updateData);
+  alert("Delivery Partner सफलतापूर्वक Assign हो गया!");
+  await loadAdminOrders();
+
+ }catch(e){
+  alert("Delivery Partner Assign नहीं हुआ: "+errorText(e));
+ }
+};
+
+window.updateOrderStatus=async function(id){
  const select=document.getElementById("status_"+id);
  if(!select)return;
 
  try{
-
   await updateDoc(doc(db,"orders",id),{
    status:select.value,
    updatedAt:serverTimestamp()
   });
-
   alert("Order Status Update हो गया।");
   await loadAdminOrders();
+ }catch(e){
+  alert("Status Update नहीं हुआ: "+errorText(e));
+ }
+};
+
+
+// ===============================
+// DELIVERY PARTNER DASHBOARD
+// ===============================
+
+async function loadDeliveryOrders(){
+ const activeBox=document.getElementById("deliveryOrders");
+ const historyBox=document.getElementById("deliveryHistory");
+
+ if(!activeBox||!historyBox||!auth.currentUser)return;
+
+ activeBox.textContent="Assigned Orders लोड हो रहे हैं...";
+ historyBox.textContent="History लोड हो रही है...";
+
+ try{
+  const q=query(
+   collection(db,"orders"),
+   where("deliveryPartnerId","==",auth.currentUser.uid)
+  );
+
+  const snap=await getDocs(q);
+  const orders=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+  orders.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+
+  const active=orders.filter(o=>o.status!=="delivered"&&o.status!=="cancelled");
+  const history=orders.filter(o=>o.status==="delivered"||o.status==="cancelled");
+
+  if(!active.length){
+   activeBox.innerHTML='<div class="empty">📦<br><br>अभी कोई Active Assigned Order नहीं है।</div>';
+  }else{
+   activeBox.innerHTML=active.map(o=>{
+    let nextStatus="";
+    let nextLabel="";
+
+    if(o.status==="confirmed"||o.status==="packed"||o.status==="shipped"){
+     nextStatus="picked_up";
+     nextLabel="📦 Picked Up";
+    }else if(o.status==="picked_up"){
+     nextStatus="out_for_delivery";
+     nextLabel="🚚 Out for Delivery";
+    }else if(o.status==="out_for_delivery"){
+     nextStatus="delivered";
+     nextLabel="✅ Delivered";
+    }
+
+    return `
+    <div class="card">
+     <div class="row">
+      <b>Order #${safe(o.id.slice(0,8))}</b>
+      <span class="status">${safe(o.status)}</span>
+     </div>
+     <p>Customer: <b>${safe(o.customerName)}</b></p>
+     <p>Mobile: <b>${safe(o.customerPhone)}</b></p>
+     <p>Delivery Address: ${safe(o.deliveryAddress)}</p>
+     <p>Items: ${(o.items||[]).map(i=>safe(i.name)+" × "+safe(i.qty)).join("<br>")}</p>
+     <h3>${money(o.totalAmount)}</h3>
+     <p>Payment: ${safe(o.paymentMethod||"COD")}</p>
+     ${nextStatus?`<button class="full green" onclick="updateDeliveryStatus('${o.id}','${nextStatus}')">${nextLabel}</button>`:`<p class="muted">इस Order का अगला Status Admin द्वारा Update किया जाएगा।</p>`}
+    </div>`;
+   }).join("");
+  }
+
+  if(!history.length){
+   historyBox.innerHTML='<div class="empty">अभी Delivery History खाली है।</div>';
+  }else{
+   historyBox.innerHTML=history.map(o=>`
+    <div class="list-item">
+     <div class="row">
+      <b>Order #${safe(o.id.slice(0,8))}</b>
+      <span class="status">${safe(o.status)}</span>
+     </div>
+     <p>${safe(o.customerName)} | ${money(o.totalAmount)}</p>
+     <p class="muted">${safe(o.deliveryAddress)}</p>
+    </div>
+   `).join("");
+  }
+
+ }catch(e){
+  activeBox.textContent="Delivery Orders Error: "+errorText(e);
+  historyBox.textContent="Delivery History लोड नहीं हुई।";
+ }
+}
+
+window.updateDeliveryStatus=async function(orderId,newStatus){
+ const labels={
+  picked_up:"Picked Up",
+  out_for_delivery:"Out for Delivery",
+  delivered:"Delivered"
+ };
+
+ if(!confirm("Order Status "+labels[newStatus]+" करना है?"))return;
+
+ try{
+  const orderRef=doc(db,"orders",orderId);
+  await updateDoc(orderRef,{
+   status:newStatus,
+   updatedAt:serverTimestamp()
+  });
+
+  alert("Order Status "+labels[newStatus]+" हो गया!");
+  await loadDeliveryOrders();
 
  }catch(e){
   alert("Status Update नहीं हुआ: "+errorText(e));
