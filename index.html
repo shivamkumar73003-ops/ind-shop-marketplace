@@ -1,69 +1,76 @@
 
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172554">
 <title>IND SHOP - India's Marketplace</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#f1f5f9;color:#172554;
-}
-header{
- background:#172554;color:white;padding:17px;
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+button,input{font:inherit}
+button{border:0;border-radius:9px;padding:11px 15px;background:#2563eb;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0;background:white}
+.hidden{display:none!important}
+.muted{color:#64748b;font-size:13px}
+.center{text-align:center}
+header{background:#172554;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{font-size:23px;font-weight:bold}
 header small{font-size:11px;color:#bfdbfe}
-.container{max-width:520px;margin:30px auto;padding:15px}
-.card{
- background:white;border-radius:16px;padding:22px;
- box-shadow:0 5px 20px #0000000d;
- margin-bottom:18px;
-}
-h2{margin-top:0}
-input,select{
- width:100%;padding:13px;margin:8px 0;
- border:1px solid #cbd5e1;border-radius:9px;
- font-size:15px;background:white;
-}
-button{
- border:0;border-radius:9px;padding:13px 17px;
- background:#2563eb;color:white;font-size:15px;
- font-weight:bold;cursor:pointer;
-}
-button:disabled{opacity:.5}
-.full{width:100%;margin-top:10px}
-.secondary{background:#e2e8f0;color:#172554}
+.header-actions{display:flex;gap:8px;align-items:center}
+.header-actions button{background:#ffffff20;padding:9px}
+.container{max-width:1100px;margin:auto;padding:15px}
+.card{background:white;border-radius:15px;padding:18px;box-shadow:0 4px 18px #0000000a;margin-bottom:15px}
+h2,h3{margin-top:0}
+.full{width:100%;margin-top:9px}
 .green{background:#059669}
+.secondary{background:#e2e8f0;color:#172554}
 .danger{background:#dc2626}
-.hidden{display:none!important}
-.center{text-align:center}
-.muted{color:#64748b;font-size:13px}
-.message{
- padding:12px;border-radius:9px;
- margin:12px 0;font-size:14px;
- background:#eff6ff;color:#1d4ed8;
-}
-.menu{
- display:grid;grid-template-columns:1fr 1fr;
- gap:12px;margin-top:18px;
-}
-.menu div{
- padding:18px 10px;border:1px solid #e2e8f0;
- border-radius:12px;text-align:center;background:#f8fafc;
-}
-.menu strong{display:block;margin-top:8px}
+.message{padding:12px;border-radius:9px;margin:12px 0;background:#eff6ff;color:#1d4ed8;font-size:14px}
+.auth{max-width:460px;margin:35px auto}
+.auth h2{text-align:center}
+.auth label{font-size:13px;font-weight:bold}
+.shop-top{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.searchbox{flex:1;position:relative}
+.searchbox input{margin:0;padding-left:40px}
+.search-icon{position:absolute;left:13px;top:12px}
+.hero{background:linear-gradient(120deg,#172554,#2563eb);color:white;border-radius:17px;padding:25px 20px;margin-bottom:17px;min-height:155px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero h2{font-size:25px;margin:0 0 8px}
+.hero p{margin:0;color:#dbeafe;font-size:14px}
+.hero .emoji{font-size:55px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px}
+.section-head h3{margin:0}
+.link-btn{background:none;color:#2563eb;padding:5px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:3px 0 10px}
+.cat{flex:0 0 92px;background:white;border:1px solid #e2e8f0;border-radius:13px;padding:12px 6px;text-align:center;color:#172554}
+.cat span{font-size:27px;display:block;margin-bottom:6px}
+.cat small{font-size:12px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.product{background:white;border:1px solid #e2e8f0;border-radius:13px;overflow:hidden;position:relative}
+.product img{width:100%;height:155px;object-fit:cover;background:#e2e8f0}
+.product-info{padding:10px}
+.product-name{font-weight:bold;font-size:14px;min-height:34px}
+.price{font-size:17px;font-weight:bold;margin:7px 0;color:#0f766e}
+.old-price{font-size:12px;color:#94a3b8;text-decoration:line-through;margin-left:5px}
+.product button{width:100%;padding:9px;font-size:12px}
+.wish{position:absolute;right:8px;top:8px;background:white;color:#dc2626;border-radius:50%;width:34px;height:34px;padding:0;font-size:18px}
+.empty{padding:30px 12px;text-align:center;background:white;border-radius:13px;color:#64748b}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.bottom-nav button{background:none;color:#64748b;padding:5px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bottom-nav button span{font-size:20px}
+.bottom-nav button.active{color:#2563eb}
+.page-content{padding-bottom:75px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.list-item{padding:14px 4px;border-bottom:1px solid #e2e8f0}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.menu div{padding:17px 8px;border:1px solid #e2e8f0;border-radius:12px;text-align:center;background:#f8fafc}
+.menu strong{display:block;margin-top:7px}
 footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
+@media(max-width:700px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product img{height:135px}.container{padding:11px}.hero{min-height:140px}.hero h2{font-size:21px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -71,63 +78,82 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
   <div class="logo">🛍️ IND SHOP</div>
   <small>India's Multi-Vendor Marketplace</small>
  </div>
- <span>🇮🇳</span>
+ <div class="header-actions">
+  <button onclick="openShopPage('wishlist')">♡</button>
+  <button onclick="openShopPage('cart')">🛒 <span id="cartCount">0</span></button>
+ </div>
 </header>
 
 <main class="container">
 
-<!-- WELCOME -->
-<section id="welcome" class="card center">
+<section id="welcome" class="card auth center">
  <h2>Welcome to IND SHOP</h2>
  <p>एक ही जगह पर पूरी ऑनलाइन Shopping</p>
  <button class="full" onclick="showPage('login')">Login करें</button>
  <button class="full green" onclick="showPage('register')">नया Customer Account बनाएँ</button>
 </section>
 
-<!-- LOGIN -->
-<section id="login" class="card hidden">
- <h2 class="center">Login</h2>
+<section id="login" class="card auth hidden">
+ <h2>Login</h2>
  <p class="muted center">अपने अकाउंट से Login करें</p>
-
  <label>Email Address</label>
  <input id="loginEmail" type="email" placeholder="अपना Email लिखें">
-
  <label>Password</label>
  <input id="loginPassword" type="password" placeholder="Password लिखें">
-
  <button class="full" id="loginBtn" onclick="loginUser()">Login करें</button>
  <button class="full secondary" onclick="resetPassword()">Password भूल गए?</button>
- <p class="center muted">नया अकाउंट बनाना है?</p>
- <button class="full green" onclick="showPage('register')">Customer Registration</button>
+ <button class="full green" onclick="showPage('register')">नया Customer Account बनाएँ</button>
  <button class="full secondary" onclick="showPage('welcome')">वापस जाएँ</button>
  <div id="loginMessage"></div>
 </section>
 
-<!-- REGISTER -->
-<section id="register" class="card hidden">
- <h2 class="center">Customer Registration</h2>
-
+<section id="register" class="card auth hidden">
+ <h2>Customer Registration</h2>
  <input id="regName" placeholder="पूरा नाम">
  <input id="regEmail" type="email" placeholder="Email Address">
  <input id="regPhone" type="tel" placeholder="Mobile Number">
  <input id="regPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)">
-
  <button class="full green" id="registerBtn" onclick="registerUser()">Account बनाएँ</button>
  <button class="full secondary" onclick="showPage('login')">पहले से अकाउंट है? Login</button>
  <div id="registerMessage"></div>
 </section>
 
-<!-- CUSTOMER -->
-<section id="customer" class="card hidden">
- <h2>🛍️ Customer Dashboard</h2>
- <p id="customerName"></p>
- <div class="menu">
-  <div>🔎<strong>Products</strong><small>जल्द उपलब्ध</small></div>
-  <div>🛒<strong>My Cart</strong><small>जल्द उपलब्ध</small></div>
-  <div>❤️<strong>Wishlist</strong><small>जल्द उपलब्ध</small></div>
-  <div>📦<strong>My Orders</strong><small>जल्द उपलब्ध</small></div>
+<!-- CUSTOMER SHOP -->
+<section id="customer" class="hidden page-content">
+ <div class="shop-top">
+  <div class="searchbox">
+   <span class="search-icon">🔎</span>
+   <input id="searchInput" placeholder="Products खोजें..." oninput="renderProducts()">
+  </div>
+  <button onclick="openShopPage('profile')">👤</button>
  </div>
- <button class="full danger" onclick="logoutUser()">Logout</button>
+
+ <div class="hero">
+  <div>
+   <h2>Welcome to IND SHOP!</h2>
+   <p>आपकी पसंद, आपकी Shopping.</p>
+   <p style="margin-top:12px;font-weight:bold">हर दिन नए Products खोजें</p>
+  </div>
+  <div class="emoji">🛍️</div>
+ </div>
+
+ <div class="section-head"><h3>Shop by Category</h3></div>
+ <div class="categories" id="categoryList"></div>
+
+ <div class="section-head">
+  <h3 id="productHeading">सभी Products</h3>
+  <button class="link-btn" onclick="clearFilters()">सभी देखें</button>
+ </div>
+ <div id="productMessage" class="muted"></div>
+ <div id="productList" class="products"></div>
+</section>
+
+<section id="shopPage" class="hidden page-content">
+ <div class="row">
+  <h2 id="shopPageTitle">My Cart</h2>
+  <button class="secondary" onclick="openShopPage('home')">← Shopping</button>
+ </div>
+ <div id="shopPageContent"></div>
 </section>
 
 <!-- SELLER -->
@@ -140,7 +166,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
   <div>💰<strong>My Earnings</strong></div>
   <div>📊<strong>Sales Reports</strong></div>
  </div>
- <p class="muted">Seller की सुविधाएँ Admin Approval और अगले चरण के बाद चालू होंगी।</p>
+ <p class="muted">Seller सुविधाएँ Admin Approval और अगले चरण के बाद चालू होंगी।</p>
  <button class="full danger" onclick="logoutUser()">Logout</button>
 </section>
 
@@ -178,11 +204,18 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 
 </main>
 
+<nav id="bottomNav" class="bottom-nav hidden">
+ <button id="nav-home" class="active" onclick="openShopPage('home')"><span>⌂</span>Home</button>
+ <button id="nav-categories" onclick="openShopPage('categories')"><span>▦</span>Categories</button>
+ <button id="nav-search" onclick="focusSearch()"><span>⌕</span>Search</button>
+ <button id="nav-cart" onclick="openShopPage('cart')"><span>🛒</span>Cart</button>
+ <button id="nav-profile" onclick="openShopPage('profile')"><span>👤</span>Profile</button>
+</nav>
+
 <footer>© 2026 IND SHOP | India's Marketplace</footer>
 
 <script type="module">
-
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
@@ -191,179 +224,323 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
- getFirestore,doc,setDoc,getDoc,serverTimestamp
+ getFirestore,doc,setDoc,getDoc,serverTimestamp,
+ collection,getDocs,query,where
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyDN797kli-TQpJfY6_vjZZJbwyyoF2ZMN0",
- authDomain: "ind-shop-marketplace.firebaseapp.com",
- projectId: "ind-shop-marketplace",
- storageBucket: "ind-shop-marketplace.firebasestorage.app",
- messagingSenderId: "759612763792",
- appId: "1:759612763792:web:dc16e8acee3e2191227215"
+const firebaseConfig={
+ apiKey:"AIzaSyDN797kli-TQpJfY6_vjZZJbwyyoF2ZMN0",
+ authDomain:"ind-shop-marketplace.firebaseapp.com",
+ projectId:"ind-shop-marketplace",
+ storageBucket:"ind-shop-marketplace.firebasestorage.app",
+ messagingSenderId:"759612763792",
+ appId:"1:759612763792:web:dc16e8acee3e2191227215"
 };
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-const pages=[
- "welcome","login","register",
- "customer","seller","delivery","admin"
+const pages=["welcome","login","register","customer","seller","delivery","admin","shopPage"];
+let products=[];
+let selectedCategory="सभी";
+let currentUserData=null;
+
+const categories=[
+ {name:"सभी",icon:"🛍️"},
+ {name:"Fashion",icon:"👕"},
+ {name:"Electronics",icon:"📱"},
+ {name:"Home",icon:"🏠"},
+ {name:"Beauty",icon:"💄"},
+ {name:"Grocery",icon:"🛒"},
+ {name:"Other",icon:"📦"}
 ];
 
-window.showPage=function(id){
- pages.forEach(p=>{
-  document.getElementById(p).classList.add("hidden");
- });
- document.getElementById(id).classList.remove("hidden");
-};
+function getSaved(key){
+ try{return JSON.parse(localStorage.getItem(key)||"[]")}
+ catch{return []}
+}
+let cart=getSaved("indshop_cart");
+let wishlist=getSaved("indshop_wishlist");
 
+function saveLocal(){
+ localStorage.setItem("indshop_cart",JSON.stringify(cart));
+ localStorage.setItem("indshop_wishlist",JSON.stringify(wishlist));
+ updateCartCount();
+}
+function money(value){
+ return "₹"+Number(value||0).toLocaleString("en-IN");
+}
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
 function message(id,text){
- document.getElementById(id).innerHTML=
- `<div class="message">${text}</div>`;
+ const el=document.getElementById(id);
+ if(el)el.innerHTML='<div class="message">'+safe(text)+'</div>';
 }
-
-function errorText(error){
+function errorText(e){
  const errors={
-  "auth/invalid-email":"Email सही नहीं है।",
-  "auth/user-not-found":"यह अकाउंट नहीं मिला।",
-  "auth/wrong-password":"Password गलत है।",
-  "auth/invalid-credential":"Email या Password गलत है।",
-  "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
-  "auth/weak-password":"Password कम से कम 6 अक्षर का रखें।",
-  "auth/network-request-failed":"Internet Connection चेक करें।",
-  "permission-denied":"Database Permission नहीं मिली।"
+ "auth/invalid-email":"Email सही नहीं है।",
+ "auth/user-not-found":"यह अकाउंट नहीं मिला।",
+ "auth/wrong-password":"Password गलत है।",
+ "auth/invalid-credential":"Email या Password गलत है।",
+ "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
+ "auth/weak-password":"Password कम से कम 6 अक्षर का रखें।",
+ "auth/network-request-failed":"Internet Connection चेक करें।",
+ "permission-denied":"Database Permission नहीं मिली।"
  };
- return errors[error.code]||error.message||"कुछ गड़बड़ हुई।";
+ return errors[e.code]||e.message||"कुछ गड़बड़ हुई।";
 }
+function showPage(id){
+ pages.forEach(p=>document.getElementById(p)?.classList.add("hidden"));
+ document.getElementById(id)?.classList.remove("hidden");
+ document.getElementById("bottomNav").classList.add("hidden");
+}
+window.showPage=showPage;
 
 window.registerUser=async function(){
  const name=document.getElementById("regName").value.trim();
  const email=document.getElementById("regEmail").value.trim();
  const phone=document.getElementById("regPhone").value.trim();
  const password=document.getElementById("regPassword").value;
-
- if(!name||!email||!phone||!password){
-  message("registerMessage","सभी जानकारी भरें।");return;
- }
- if(password.length<6){
-  message("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");return;
- }
-
+ if(!name||!email||!phone||!password){message("registerMessage","सभी जानकारी भरें।");return}
+ if(password.length<6){message("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");return}
  const btn=document.getElementById("registerBtn");
  btn.disabled=true;
-
  try{
   const result=await createUserWithEmailAndPassword(auth,email,password);
   await setDoc(doc(db,"users",result.user.uid),{
-   name:name,
-   email:email,
-   phone:phone,
-   role:"customer",
-   createdAt:serverTimestamp()
+   name,email,phone,role:"customer",createdAt:serverTimestamp()
   });
-  message("registerMessage","Account बन गया! आपका Dashboard खुल रहा है।");
   await openDashboard(result.user);
  }catch(e){
   message("registerMessage",errorText(e));
-  if(auth.currentUser){
-   await signOut(auth);
-  }
- }finally{
-  btn.disabled=false;
- }
+  if(auth.currentUser)await signOut(auth);
+ }finally{btn.disabled=false}
 };
 
 window.loginUser=async function(){
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
-
- if(!email||!password){
-  message("loginMessage","Email और Password दोनों भरें।");return;
- }
-
+ if(!email||!password){message("loginMessage","Email और Password दोनों भरें।");return}
  const btn=document.getElementById("loginBtn");
  btn.disabled=true;
-
  try{
   const result=await signInWithEmailAndPassword(auth,email,password);
   await openDashboard(result.user);
- }catch(e){
-  message("loginMessage",errorText(e));
- }finally{
-  btn.disabled=false;
- }
+ }catch(e){message("loginMessage",errorText(e))}
+ finally{btn.disabled=false}
 };
 
 async function openDashboard(user){
  try{
   const snap=await getDoc(doc(db,"users",user.uid));
-
   if(!snap.exists()){
-   await signOut(auth);
-   showPage("login");
-   message("loginMessage","आपकी Profile नहीं मिली। Admin से संपर्क करें।");
-   return;
+   await signOut(auth);showPage("login");
+   message("loginMessage","आपकी Profile नहीं मिली।");return;
   }
-
   const data=snap.data();
-  const role=data.role;
-
-  pages.forEach(p=>{
-   document.getElementById(p).classList.add("hidden");
-  });
-
-  if(role==="admin"){
-   document.getElementById("adminName").textContent="स्वागत है, "+(data.name||user.email);
-   showPage("admin");
-  }else if(role==="seller"){
-   document.getElementById("sellerName").textContent="स्वागत है, "+(data.name||user.email);
-   showPage("seller");
-  }else if(role==="delivery"){
-   document.getElementById("deliveryName").textContent="स्वागत है, "+(data.name||user.email);
-   showPage("delivery");
-  }else if(role==="customer"){
-   document.getElementById("customerName").textContent="स्वागत है, "+(data.name||user.email);
-   showPage("customer");
+  currentUserData=data;
+  if(data.role==="customer"){
+   document.getElementById("customer").classList.remove("hidden");
+   pages.filter(p=>p!=="customer").forEach(p=>document.getElementById(p)?.classList.add("hidden"));
+   document.getElementById("bottomNav").classList.remove("hidden");
+   await loadProducts();
+   renderCategories();
+   renderProducts();
+   updateCartCount();
+  }else if(data.role==="seller"||data.role==="delivery"||data.role==="admin"){
+   showPage(data.role);
+   const name=(data.name||user.email);
+   document.getElementById(data.role+"Name").textContent="स्वागत है, "+name;
   }else{
-   await signOut(auth);
-   showPage("login");
+   await signOut(auth);showPage("login");
    message("loginMessage","आपकी Account Role मान्य नहीं है।");
   }
  }catch(e){
-  await signOut(auth);
-  showPage("login");
+  await signOut(auth);showPage("login");
   message("loginMessage","Profile खोलने में समस्या: "+errorText(e));
  }
 }
 
-window.resetPassword=async function(){
- const email=document.getElementById("loginEmail").value.trim();
- if(!email){
-  message("loginMessage","पहले अपना Email लिखें।");return;
- }
+async function loadProducts(){
+ const info=document.getElementById("productMessage");
+ info.textContent="Products लोड हो रहे हैं...";
  try{
-  await sendPasswordResetEmail(auth,email);
-  message("loginMessage","Password Reset Link आपके Email पर भेज दिया गया है।");
+  const q=query(collection(db,"products"),where("status","==","active"));
+  const snap=await getDocs(q);
+  products=snap.docs.map(d=>({id:d.id,...d.data()}));
+  info.textContent=products.length?"": "अभी कोई Active Product उपलब्ध नहीं है।";
  }catch(e){
-  message("loginMessage",errorText(e));
+  products=[];
+  info.textContent=e.code==="permission-denied"
+   ?"Products Database अभी बंद है। अगला चरण पूरा होने पर Firebase Products दिखेंगे।"
+   :"Products लोड नहीं हो पाए। Internet और Database चेक करें।";
  }
+}
+
+function renderCategories(){
+ document.getElementById("categoryList").innerHTML=categories.map(c=>
+  `<button class="cat" onclick="chooseCategory('${c.name}')"><span>${c.icon}</span><small>${c.name}</small></button>`
+ ).join("");
+}
+window.chooseCategory=function(name){
+ selectedCategory=name;
+ document.getElementById("productHeading").textContent=name==="सभी"?"सभी Products":name+" Products";
+ renderProducts();
+};
+window.clearFilters=function(){
+ selectedCategory="सभी";
+ document.getElementById("searchInput").value="";
+ document.getElementById("productHeading").textContent="सभी Products";
+ renderProducts();
 };
 
+function renderProducts(){
+ const search=(document.getElementById("searchInput")?.value||"").toLowerCase();
+ const filtered=products.filter(p=>{
+  const category=String(p.category||"Other");
+  const matchCategory=selectedCategory==="सभी"||category.toLowerCase()===selectedCategory.toLowerCase();
+  const matchSearch=String(p.name||"").toLowerCase().includes(search);
+  return matchCategory&&matchSearch;
+ });
+ const box=document.getElementById("productList");
+ if(!filtered.length){
+  box.innerHTML='<div class="empty" style="grid-column:1/-1">🛍️<br><br>इस समय दिखाने के लिए कोई Product नहीं है।</div>';
+  return;
+ }
+ box.innerHTML=filtered.map(p=>{
+  const wished=wishlist.includes(p.id);
+  const img=p.imageUrl||"https://placehold.co/500x400/e2e8f0/334155?text=IND+SHOP";
+  return `<article class="product">
+   <button class="wish" onclick="toggleWish('${p.id}')">${wished?"♥":"♡"}</button>
+   <img src="${safe(img)}" alt="${safe(p.name||"Product")}" onerror="this.src='https://placehold.co/500x400/e2e8f0/334155?text=IND+SHOP'">
+   <div class="product-info">
+    <div class="product-name">${safe(p.name||"Product")}</div>
+    <div class="price">${money(p.price)}</div>
+    <button onclick="addToCart('${p.id}')">Add to Cart</button>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+window.addToCart=function(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ const found=cart.find(x=>x.id===id);
+ if(found)found.qty++;
+ else cart.push({id,qty:1});
+ saveLocal();
+ alert("Product Cart में जोड़ दिया गया।");
+};
+window.toggleWish=function(id){
+ if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);
+ else wishlist.push(id);
+ saveLocal();renderProducts();
+};
+function updateCartCount(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+}
+
+window.openShopPage=function(page){
+ document.getElementById("customer").classList.add("hidden");
+ document.getElementById("shopPage").classList.remove("hidden");
+ document.getElementById("bottomNav").classList.remove("hidden");
+ const titles={home:"Shopping Home",categories:"Categories",cart:"My Cart",wishlist:"My Wishlist",profile:"My Profile",settings:"Settings",orders:"My Orders"};
+ document.getElementById("shopPageTitle").textContent=titles[page]||"IND SHOP";
+ document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+ const nav=document.getElementById("nav-"+page);
+ if(nav)nav.classList.add("active");
+ const content=document.getElementById("shopPageContent");
+
+ if(page==="home"){
+  document.getElementById("shopPage").classList.add("hidden");
+  document.getElementById("customer").classList.remove("hidden");
+  return;
+ }
+ if(page==="categories"){
+  content.innerHTML='<div class="categories">'+categories.map(c=>
+   `<button class="cat" onclick="chooseCategory('${c.name}');openShopPage('home')"><span>${c.icon}</span><small>${c.name}</small></button>`
+  ).join("")+'</div>';
+ }else if(page==="cart"){
+  if(!cart.length){content.innerHTML='<div class="empty">🛒<br><br>आपका Cart अभी खाली है।</div>';return}
+  let total=0;
+  content.innerHTML=cart.map(item=>{
+   const p=products.find(x=>x.id===item.id);
+   if(!p)return "";
+   total+=Number(p.price||0)*item.qty;
+   return `<div class="list-item row">
+    <div><b>${safe(p.name)}</b><br>${money(p.price)} × ${item.qty}</div>
+    <div>
+     <button onclick="changeQty('${item.id}',-1)">−</button>
+     <button onclick="changeQty('${item.id}',1)">+</button>
+     <button class="danger" onclick="removeCart('${item.id}')">×</button>
+    </div>
+   </div>`;
+  }).join("")+`<div class="card"><h3>Total: ${money(total)}</h3><p class="muted">Checkout और Payment सुविधा अगले चरण में जोड़ी जाएगी।</p><button class="full" disabled>Checkout अभी उपलब्ध नहीं</button></div>`;
+ }else if(page==="wishlist"){
+  const items=wishlist.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+  content.innerHTML=items.length?items.map(p=>
+   `<div class="list-item row"><div><b>${safe(p.name)}</b><br>${money(p.price)}</div><button onclick="addToCart('${p.id}')">Add to Cart</button></div>`
+  ).join(""):'<div class="empty">❤️<br><br>आपकी Wishlist खाली है।</div>';
+ }else if(page==="profile"){
+  content.innerHTML=`<div class="card">
+   <h3>👤 ${safe(currentUserData?.name||"Customer")}</h3>
+   <p>${safe(currentUserData?.email||"")}</p>
+   <p>${safe(currentUserData?.phone||"")}</p>
+  </div>
+  <div class="list-item" onclick="openShopPage('orders')">📦 My Orders</div>
+  <div class="list-item" onclick="openShopPage('wishlist')">❤️ My Wishlist</div>
+  <div class="list-item" onclick="openShopPage('settings')">⚙️ Settings</div>
+  <div class="list-item">📍 My Addresses <span class="muted">जल्द उपलब्ध</span></div>
+  <div class="list-item">⭐ My Reviews <span class="muted">जल्द उपलब्ध</span></div>
+  <div class="list-item">☎️ Help & Support <span class="muted">जल्द उपलब्ध</span></div>
+  <button class="full danger" onclick="logoutUser()">Logout</button>`;
+ }else if(page==="settings"){
+  content.innerHTML=`<div class="list-item">🌐 Language: हिन्दी / English</div>
+  <div class="list-item">🔔 Notifications <span class="muted">अगले चरण में</span></div>
+  <div class="list-item">🔐 Password बदलें <span class="muted">Password Reset Email से</span></div>
+  <div class="list-item">🔒 Privacy Policy <span class="muted">जल्द उपलब्ध</span></div>
+  <div class="list-item">📄 Terms & Conditions <span class="muted">जल्द उपलब्ध</span></div>
+  <button class="full secondary" onclick="resetPassword()">Password Reset Email भेजें</button>
+  <button class="full danger" onclick="logoutUser()">Logout</button>`;
+ }else if(page==="orders"){
+  content.innerHTML='<div class="empty">📦<br><br>अभी कोई Order History उपलब्ध नहीं है।</div>';
+ }
+};
+window.changeQty=function(id,change){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=change;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ saveLocal();openShopPage("cart");
+};
+window.removeCart=function(id){
+ cart=cart.filter(x=>x.id!==id);
+ saveLocal();openShopPage("cart");
+};
+window.focusSearch=function(){
+ openShopPage("home");
+ document.getElementById("searchInput").focus();
+};
+window.resetPassword=async function(){
+ const email=document.getElementById("loginEmail").value.trim()||auth.currentUser?.email;
+ if(!email){alert("पहले Login Email लिखें।");return}
+ try{await sendPasswordResetEmail(auth,email);alert("Password Reset Link Email पर भेज दिया गया है।")}
+ catch(e){alert(errorText(e))}
+};
 window.logoutUser=async function(){
  await signOut(auth);
+ currentUserData=null;
  showPage("welcome");
 };
 
 onAuthStateChanged(auth,user=>{
- if(user){
-  openDashboard(user);
- }else{
-  showPage("welcome");
- }
+ if(user)openDashboard(user);
+ else showPage("welcome");
 });
-
 </script>
 </body>
 </html>
