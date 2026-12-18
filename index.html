@@ -9,17 +9,18 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
-button,input{font:inherit}
+button,input,select,textarea{font:inherit}
 button{border:0;border-radius:9px;padding:11px 15px;background:#2563eb;color:white;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
-input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0;background:white}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0;background:white}
+textarea{min-height:75px;resize:vertical}
 .hidden{display:none!important}
 .muted{color:#64748b;font-size:13px}
 .center{text-align:center}
 header{background:#172554;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{font-size:23px;font-weight:bold}
 header small{font-size:11px;color:#bfdbfe}
-.header-actions{display:flex;gap:8px;align-items:center}
+.header-actions{display:flex;gap:8px}
 .header-actions button{background:#ffffff20;padding:9px}
 .container{max-width:1100px;margin:auto;padding:15px}
 .card{background:white;border-radius:15px;padding:18px;box-shadow:0 4px 18px #0000000a;margin-bottom:15px}
@@ -28,10 +29,10 @@ h2,h3{margin-top:0}
 .green{background:#059669}
 .secondary{background:#e2e8f0;color:#172554}
 .danger{background:#dc2626}
+.orange{background:#d97706}
 .message{padding:12px;border-radius:9px;margin:12px 0;background:#eff6ff;color:#1d4ed8;font-size:14px}
 .auth{max-width:460px;margin:35px auto}
-.auth h2{text-align:center}
-.auth label{font-size:13px;font-weight:bold}
+.auth label,.field-label{font-size:13px;font-weight:bold}
 .shop-top{display:flex;gap:10px;align-items:center;margin-bottom:14px}
 .searchbox{flex:1;position:relative}
 .searchbox input{margin:0;padding-left:40px}
@@ -53,7 +54,6 @@ h2,h3{margin-top:0}
 .product-info{padding:10px}
 .product-name{font-weight:bold;font-size:14px;min-height:34px}
 .price{font-size:17px;font-weight:bold;margin:7px 0;color:#0f766e}
-.old-price{font-size:12px;color:#94a3b8;text-decoration:line-through;margin-left:5px}
 .product button{width:100%;padding:9px;font-size:12px}
 .wish{position:absolute;right:8px;top:8px;background:white;color:#dc2626;border-radius:50%;width:34px;height:34px;padding:0;font-size:18px}
 .empty{padding:30px 12px;text-align:center;background:white;border-radius:13px;color:#64748b}
@@ -67,6 +67,7 @@ h2,h3{margin-top:0}
 .menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .menu div{padding:17px 8px;border:1px solid #e2e8f0;border-radius:12px;text-align:center;background:#f8fafc}
 .menu strong{display:block;margin-top:7px}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:bold}
 footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 @media(max-width:700px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product img{height:135px}.container{padding:11px}.hero{min-height:140px}.hero h2{font-size:21px}}
 </style>
@@ -90,7 +91,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
  <h2>Welcome to IND SHOP</h2>
  <p>एक ही जगह पर पूरी ऑनलाइन Shopping</p>
  <button class="full" onclick="showPage('login')">Login करें</button>
- <button class="full green" onclick="showPage('register')">नया Customer Account बनाएँ</button>
+ <button class="full green" onclick="showPage('register')">नया Account बनाएँ</button>
 </section>
 
 <section id="login" class="card auth hidden">
@@ -102,23 +103,55 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
  <input id="loginPassword" type="password" placeholder="Password लिखें">
  <button class="full" id="loginBtn" onclick="loginUser()">Login करें</button>
  <button class="full secondary" onclick="resetPassword()">Password भूल गए?</button>
- <button class="full green" onclick="showPage('register')">नया Customer Account बनाएँ</button>
+ <button class="full green" onclick="showPage('register')">नया Account बनाएँ</button>
  <button class="full secondary" onclick="showPage('welcome')">वापस जाएँ</button>
  <div id="loginMessage"></div>
 </section>
 
 <section id="register" class="card auth hidden">
- <h2>Customer Registration</h2>
+ <h2>नया Account बनाएँ</h2>
+ <label>Account Type</label>
+ <select id="regRole" onchange="toggleSellerFields()">
+  <option value="customer">Customer Account</option>
+  <option value="seller">Seller Account</option>
+ </select>
+ <label>पूरा नाम</label>
  <input id="regName" placeholder="पूरा नाम">
+ <label>Email Address</label>
  <input id="regEmail" type="email" placeholder="Email Address">
+ <label>Mobile Number</label>
  <input id="regPhone" type="tel" placeholder="Mobile Number">
+ <div id="sellerFields" class="hidden">
+  <hr>
+  <h3>🏪 Shop Details</h3>
+  <label>Shop का नाम</label>
+  <input id="shopName" placeholder="अपनी दुकान का नाम">
+  <label>Shop का पूरा पता</label>
+  <textarea id="shopAddress" placeholder="दुकान का पूरा पता"></textarea>
+  <p class="muted">Seller Account Admin की मंजूरी के बाद चालू होगा।</p>
+ </div>
+ <label>Password</label>
  <input id="regPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)">
  <button class="full green" id="registerBtn" onclick="registerUser()">Account बनाएँ</button>
  <button class="full secondary" onclick="showPage('login')">पहले से अकाउंट है? Login</button>
  <div id="registerMessage"></div>
 </section>
 
-<!-- CUSTOMER SHOP -->
+<section id="pending" class="card auth hidden center">
+ <h2>⏳ Seller Approval Pending</h2>
+ <p>तुम्हारा Seller Registration प्राप्त हो गया है।</p>
+ <p class="muted">Admin द्वारा मंजूरी मिलने के बाद तुम अपने Seller Dashboard में Login कर पाओगे।</p>
+ <button class="full secondary" onclick="logoutUser()">Logout</button>
+</section>
+
+<section id="rejected" class="card auth hidden center">
+ <h2>Seller Application</h2>
+ <p>तुम्हारा Seller आवेदन अभी स्वीकार नहीं किया गया है।</p>
+ <p class="muted">कृपया Admin से संपर्क करो।</p>
+ <button class="full secondary" onclick="logoutUser()">Logout</button>
+</section>
+
+<!-- CUSTOMER -->
 <section id="customer" class="hidden page-content">
  <div class="shop-top">
   <div class="searchbox">
@@ -127,7 +160,6 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
   </div>
   <button onclick="openShopPage('profile')">👤</button>
  </div>
-
  <div class="hero">
   <div>
    <h2>Welcome to IND SHOP!</h2>
@@ -136,10 +168,8 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
   </div>
   <div class="emoji">🛍️</div>
  </div>
-
  <div class="section-head"><h3>Shop by Category</h3></div>
  <div class="categories" id="categoryList"></div>
-
  <div class="section-head">
   <h3 id="productHeading">सभी Products</h3>
   <button class="link-btn" onclick="clearFilters()">सभी देखें</button>
@@ -157,16 +187,40 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 </section>
 
 <!-- SELLER -->
-<section id="seller" class="card hidden">
- <h2>🏪 Seller Dashboard</h2>
- <p id="sellerName"></p>
- <div class="menu">
-  <div>📦<strong>My Products</strong></div>
-  <div>🧾<strong>Seller Orders</strong></div>
-  <div>💰<strong>My Earnings</strong></div>
-  <div>📊<strong>Sales Reports</strong></div>
+<section id="seller" class="hidden page-content">
+ <div class="card">
+  <h2>🏪 Seller Dashboard</h2>
+  <p id="sellerName"></p>
+  <p class="muted" id="sellerShopName"></p>
+  <div class="menu">
+   <div>📦<strong>My Products</strong></div>
+   <div>➕<strong>Add Product</strong></div>
+  </div>
  </div>
- <p class="muted">Seller सुविधाएँ Admin Approval और अगले चरण के बाद चालू होंगी।</p>
+ <div class="card">
+  <h3>➕ नया Product जोड़ें</h3>
+  <label>Product का नाम</label>
+  <input id="newProductName" placeholder="Product Name">
+  <label>Price (₹)</label>
+  <input id="newProductPrice" type="number" min="1" placeholder="Product Price">
+  <label>Category</label>
+  <select id="newProductCategory">
+   <option>Fashion</option><option>Electronics</option><option>Home</option>
+   <option>Beauty</option><option>Grocery</option><option>Other</option>
+  </select>
+  <label>Product Image URL</label>
+  <input id="newProductImage" type="url" placeholder="https://...">
+  <label>Stock</label>
+  <input id="newProductStock" type="number" min="0" value="1">
+  <label>Description</label>
+  <textarea id="newProductDescription" placeholder="Product की जानकारी"></textarea>
+  <button class="full green" id="addProductBtn" onclick="addProduct()">Product Submit करें</button>
+  <div id="sellerMessage"></div>
+ </div>
+ <div class="card">
+  <h3>📦 My Products</h3>
+  <div id="sellerProducts">Products लोड हो रहे हैं...</div>
+ </div>
  <button class="full danger" onclick="logoutUser()">Logout</button>
 </section>
 
@@ -180,25 +234,34 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
   <div>💰<strong>Earnings</strong></div>
   <div>📋<strong>History</strong></div>
  </div>
- <p class="muted">Delivery सुविधाएँ अगले चरण में चालू होंगी।</p>
+ <p class="muted">Delivery सुविधाएँ अगले चरण में जोड़ी जाएँगी।</p>
  <button class="full danger" onclick="logoutUser()">Logout</button>
 </section>
 
 <!-- ADMIN -->
-<section id="admin" class="card hidden">
- <h2>👑 Super Admin Dashboard</h2>
- <p id="adminName"></p>
- <div class="menu">
-  <div>👥<strong>Customers</strong></div>
-  <div>🏪<strong>Sellers</strong></div>
-  <div>🛵<strong>Delivery Partners</strong></div>
-  <div>📦<strong>All Orders</strong></div>
-  <div>🛍️<strong>Products</strong></div>
-  <div>💳<strong>Payments</strong></div>
-  <div>📊<strong>Reports</strong></div>
-  <div>⚙️<strong>Settings</strong></div>
+<section id="admin" class="hidden page-content">
+ <div class="card">
+  <h2>👑 Super Admin Dashboard</h2>
+  <p id="adminName"></p>
+  <div class="menu">
+   <div>👥<strong>Users</strong></div>
+   <div>🏪<strong>Seller Applications</strong></div>
+   <div>🛍️<strong>Product Approval</strong></div>
+   <div>📦<strong>All Products</strong></div>
+  </div>
  </div>
- <p class="muted">Admin Management सुविधाएँ अगले चरणों में जोड़ी जाएँगी।</p>
+ <div class="card">
+  <h3>🏪 Seller Applications</h3>
+  <div id="adminSellers">लोड हो रहा है...</div>
+ </div>
+ <div class="card">
+  <h3>🛍️ Pending Product Approvals</h3>
+  <div id="adminProducts">लोड हो रहा है...</div>
+ </div>
+ <div class="card">
+  <h3>👥 Registered Users</h3>
+  <div id="adminUsers">लोड हो रहा है...</div>
+ </div>
  <button class="full danger" onclick="logoutUser()">Logout</button>
 </section>
 
@@ -224,8 +287,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
- getFirestore,doc,setDoc,getDoc,serverTimestamp,
- collection,getDocs,query,where
+ getFirestore,doc,setDoc,getDoc,updateDoc,deleteDoc,
+ serverTimestamp,collection,getDocs,query,where
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -241,7 +304,7 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-const pages=["welcome","login","register","customer","seller","delivery","admin","shopPage"];
+const pages=["welcome","login","register","pending","rejected","customer","seller","delivery","admin","shopPage"];
 let products=[];
 let selectedCategory="सभी";
 let currentUserData=null;
@@ -288,11 +351,12 @@ function errorText(e){
  "auth/invalid-credential":"Email या Password गलत है।",
  "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
  "auth/weak-password":"Password कम से कम 6 अक्षर का रखें।",
- "auth/network-request-failed":"Internet Connection चेक करें।",
+ "auth/network-request-failed":"Internet Connection चेक करें。",
  "permission-denied":"Database Permission नहीं मिली।"
  };
  return errors[e.code]||e.message||"कुछ गड़बड़ हुई।";
 }
+
 function showPage(id){
  pages.forEach(p=>document.getElementById(p)?.classList.add("hidden"));
  document.getElementById(id)?.classList.remove("hidden");
@@ -300,21 +364,44 @@ function showPage(id){
 }
 window.showPage=showPage;
 
+window.toggleSellerFields=function(){
+ const seller=document.getElementById("regRole").value==="seller";
+ document.getElementById("sellerFields").classList.toggle("hidden",!seller);
+};
+
 window.registerUser=async function(){
  const name=document.getElementById("regName").value.trim();
  const email=document.getElementById("regEmail").value.trim();
  const phone=document.getElementById("regPhone").value.trim();
  const password=document.getElementById("regPassword").value;
- if(!name||!email||!phone||!password){message("registerMessage","सभी जानकारी भरें।");return}
- if(password.length<6){message("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");return}
+ const role=document.getElementById("regRole").value;
+ const shopName=document.getElementById("shopName").value.trim();
+ const shopAddress=document.getElementById("shopAddress").value.trim();
+
+ if(!name||!email||!phone||!password){
+  message("registerMessage","सभी जानकारी भरें।");return;
+ }
+ if(role==="seller"&&(!shopName||!shopAddress)){
+  message("registerMessage","Shop का नाम और पता भरें।");return;
+ }
+ if(password.length<6){
+  message("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");return;
+ }
+
  const btn=document.getElementById("registerBtn");
  btn.disabled=true;
  try{
   const result=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",result.user.uid),{
-   name,email,phone,role:"customer",createdAt:serverTimestamp()
-  });
-  await openDashboard(result.user);
+  const userData={
+   name,email,phone,
+   role:role==="seller"?"seller_pending":"customer",
+   createdAt:serverTimestamp()
+  };
+  if(role==="seller"){
+   userData.shopName=shopName;
+   userData.shopAddress=shopAddress;
+  }
+  await setDoc(doc(db,"users",result.user.uid),userData);
  }catch(e){
   message("registerMessage",errorText(e));
   if(auth.currentUser)await signOut(auth);
@@ -324,14 +411,16 @@ window.registerUser=async function(){
 window.loginUser=async function(){
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
- if(!email||!password){message("loginMessage","Email और Password दोनों भरें।");return}
+ if(!email||!password){
+  message("loginMessage","Email और Password दोनों भरें।");return;
+ }
  const btn=document.getElementById("loginBtn");
  btn.disabled=true;
  try{
-  const result=await signInWithEmailAndPassword(auth,email,password);
-  await openDashboard(result.user);
- }catch(e){message("loginMessage",errorText(e))}
- finally{btn.disabled=false}
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){
+  message("loginMessage",errorText(e));
+ }finally{btn.disabled=false}
 };
 
 async function openDashboard(user){
@@ -341,20 +430,39 @@ async function openDashboard(user){
    await signOut(auth);showPage("login");
    message("loginMessage","आपकी Profile नहीं मिली।");return;
   }
+
   const data=snap.data();
   currentUserData=data;
+
   if(data.role==="customer"){
-   document.getElementById("customer").classList.remove("hidden");
-   pages.filter(p=>p!=="customer").forEach(p=>document.getElementById(p)?.classList.add("hidden"));
+   showPage("customer");
    document.getElementById("bottomNav").classList.remove("hidden");
    await loadProducts();
    renderCategories();
    renderProducts();
    updateCartCount();
-  }else if(data.role==="seller"||data.role==="delivery"||data.role==="admin"){
-   showPage(data.role);
-   const name=(data.name||user.email);
-   document.getElementById(data.role+"Name").textContent="स्वागत है, "+name;
+
+  }else if(data.role==="seller_pending"){
+   showPage("pending");
+
+  }else if(data.role==="seller_rejected"){
+   showPage("rejected");
+
+  }else if(data.role==="seller"){
+   showPage("seller");
+   document.getElementById("sellerName").textContent="स्वागत है, "+(data.name||user.email);
+   document.getElementById("sellerShopName").textContent="Shop: "+(data.shopName||"");
+   await loadSellerProducts();
+
+  }else if(data.role==="delivery"){
+   showPage("delivery");
+   document.getElementById("deliveryName").textContent="स्वागत है, "+(data.name||user.email);
+
+  }else if(data.role==="admin"){
+   showPage("admin");
+   document.getElementById("adminName").textContent="स्वागत है, "+(data.name||user.email);
+   await loadAdminData();
+
   }else{
    await signOut(auth);showPage("login");
    message("loginMessage","आपकी Account Role मान्य नहीं है।");
@@ -372,12 +480,10 @@ async function loadProducts(){
   const q=query(collection(db,"products"),where("status","==","active"));
   const snap=await getDocs(q);
   products=snap.docs.map(d=>({id:d.id,...d.data()}));
-  info.textContent=products.length?"": "अभी कोई Active Product उपलब्ध नहीं है।";
+  info.textContent=products.length?"":"अभी कोई Active Product उपलब्ध नहीं है।";
  }catch(e){
   products=[];
-  info.textContent=e.code==="permission-denied"
-   ?"Products Database अभी बंद है। अगला चरण पूरा होने पर Firebase Products दिखेंगे।"
-   :"Products लोड नहीं हो पाए। Internet और Database चेक करें।";
+  info.textContent="Products लोड नहीं हो पाए: "+errorText(e);
  }
 }
 
@@ -448,11 +554,11 @@ window.openShopPage=function(page){
  document.getElementById("customer").classList.add("hidden");
  document.getElementById("shopPage").classList.remove("hidden");
  document.getElementById("bottomNav").classList.remove("hidden");
+
  const titles={home:"Shopping Home",categories:"Categories",cart:"My Cart",wishlist:"My Wishlist",profile:"My Profile",settings:"Settings",orders:"My Orders"};
  document.getElementById("shopPageTitle").textContent=titles[page]||"IND SHOP";
  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
- const nav=document.getElementById("nav-"+page);
- if(nav)nav.classList.add("active");
+ document.getElementById("nav-"+page)?.classList.add("active");
  const content=document.getElementById("shopPageContent");
 
  if(page==="home"){
@@ -464,6 +570,7 @@ window.openShopPage=function(page){
   content.innerHTML='<div class="categories">'+categories.map(c=>
    `<button class="cat" onclick="chooseCategory('${c.name}');openShopPage('home')"><span>${c.icon}</span><small>${c.name}</small></button>`
   ).join("")+'</div>';
+
  }else if(page==="cart"){
   if(!cart.length){content.innerHTML='<div class="empty">🛒<br><br>आपका Cart अभी खाली है।</div>';return}
   let total=0;
@@ -480,11 +587,13 @@ window.openShopPage=function(page){
     </div>
    </div>`;
   }).join("")+`<div class="card"><h3>Total: ${money(total)}</h3><p class="muted">Checkout और Payment सुविधा अगले चरण में जोड़ी जाएगी।</p><button class="full" disabled>Checkout अभी उपलब्ध नहीं</button></div>`;
+
  }else if(page==="wishlist"){
   const items=wishlist.map(id=>products.find(p=>p.id===id)).filter(Boolean);
   content.innerHTML=items.length?items.map(p=>
    `<div class="list-item row"><div><b>${safe(p.name)}</b><br>${money(p.price)}</div><button onclick="addToCart('${p.id}')">Add to Cart</button></div>`
   ).join(""):'<div class="empty">❤️<br><br>आपकी Wishlist खाली है।</div>';
+
  }else if(page==="profile"){
   content.innerHTML=`<div class="card">
    <h3>👤 ${safe(currentUserData?.name||"Customer")}</h3>
@@ -498,18 +607,21 @@ window.openShopPage=function(page){
   <div class="list-item">⭐ My Reviews <span class="muted">जल्द उपलब्ध</span></div>
   <div class="list-item">☎️ Help & Support <span class="muted">जल्द उपलब्ध</span></div>
   <button class="full danger" onclick="logoutUser()">Logout</button>`;
+
  }else if(page==="settings"){
   content.innerHTML=`<div class="list-item">🌐 Language: हिन्दी / English</div>
   <div class="list-item">🔔 Notifications <span class="muted">अगले चरण में</span></div>
-  <div class="list-item">🔐 Password बदलें <span class="muted">Password Reset Email से</span></div>
+  <div class="list-item">🔐 Password बदलें</div>
   <div class="list-item">🔒 Privacy Policy <span class="muted">जल्द उपलब्ध</span></div>
   <div class="list-item">📄 Terms & Conditions <span class="muted">जल्द उपलब्ध</span></div>
   <button class="full secondary" onclick="resetPassword()">Password Reset Email भेजें</button>
   <button class="full danger" onclick="logoutUser()">Logout</button>`;
+
  }else if(page==="orders"){
   content.innerHTML='<div class="empty">📦<br><br>अभी कोई Order History उपलब्ध नहीं है।</div>';
  }
 };
+
 window.changeQty=function(id,change){
  const item=cart.find(x=>x.id===id);
  if(!item)return;
@@ -525,12 +637,174 @@ window.focusSearch=function(){
  openShopPage("home");
  document.getElementById("searchInput").focus();
 };
+
+window.addProduct=async function(){
+ if(!auth.currentUser)return;
+ const name=document.getElementById("newProductName").value.trim();
+ const price=Number(document.getElementById("newProductPrice").value);
+ const category=document.getElementById("newProductCategory").value;
+ const imageUrl=document.getElementById("newProductImage").value.trim();
+ const stock=Number(document.getElementById("newProductStock").value);
+ const description=document.getElementById("newProductDescription").value.trim();
+
+ if(!name||!price||price<=0||!Number.isInteger(stock)||stock<0){
+  message("sellerMessage","Product Name, सही Price और Stock भरें।");return;
+ }
+ const btn=document.getElementById("addProductBtn");
+ btn.disabled=true;
+ try{
+  const newRef=doc(collection(db,"products"));
+  await setDoc(newRef,{
+   name,price,category,imageUrl,stock,description,
+   sellerId:auth.currentUser.uid,
+   status:"pending",
+   createdAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
+  });
+  message("sellerMessage","Product Admin Approval के लिए भेज दिया गया है।");
+  document.getElementById("newProductName").value="";
+  document.getElementById("newProductPrice").value="";
+  document.getElementById("newProductImage").value="";
+  document.getElementById("newProductStock").value="1";
+  document.getElementById("newProductDescription").value="";
+  await loadSellerProducts();
+ }catch(e){
+  message("sellerMessage","Product नहीं जुड़ पाया: "+errorText(e));
+ }finally{btn.disabled=false}
+};
+
+async function loadSellerProducts(){
+ const box=document.getElementById("sellerProducts");
+ box.textContent="Products लोड हो रहे हैं...";
+ try{
+  const q=query(collection(db,"products"),where("sellerId","==",auth.currentUser.uid));
+  const snap=await getDocs(q);
+  const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(!items.length){
+   box.innerHTML='<div class="empty">अभी आपने कोई Product नहीं जोड़ा है।</div>';return;
+  }
+  box.innerHTML=items.map(p=>`
+   <div class="list-item">
+    <div class="row">
+     <b>${safe(p.name)}</b>
+     <span class="status">${safe(p.status)}</span>
+    </div>
+    <p>${money(p.price)} | Stock: ${safe(p.stock)}</p>
+    <button class="danger" onclick="deleteSellerProduct('${p.id}')">Delete Product</button>
+   </div>
+  `).join("");
+ }catch(e){
+  box.textContent="Products लोड नहीं हुए: "+errorText(e);
+ }
+}
+
+window.deleteSellerProduct=async function(id){
+ if(!confirm("क्या आप यह Product हटाना चाहते हैं?"))return;
+ try{
+  await deleteDoc(doc(db,"products",id));
+  await loadSellerProducts();
+ }catch(e){alert("Product हट नहीं पाया: "+errorText(e))}
+};
+
+async function loadAdminData(){
+ const sellerBox=document.getElementById("adminSellers");
+ const productBox=document.getElementById("adminProducts");
+ const userBox=document.getElementById("adminUsers");
+ sellerBox.textContent="लोड हो रहा है...";
+ productBox.textContent="लोड हो रहा है...";
+ userBox.textContent="लोड हो रहा है...";
+
+ try{
+  const userSnap=await getDocs(collection(db,"users"));
+  const users=userSnap.docs.map(d=>({id:d.id,...d.data()}));
+
+  const pendingSellers=users.filter(u=>u.role==="seller_pending");
+  sellerBox.innerHTML=pendingSellers.length?pendingSellers.map(u=>`
+   <div class="list-item">
+    <b>${safe(u.name)}</b>
+    <p>${safe(u.email)} | ${safe(u.phone)}</p>
+    <p>Shop: ${safe(u.shopName||"")}</p>
+    <p>Address: ${safe(u.shopAddress||"")}</p>
+    <button class="green" onclick="approveSeller('${u.id}')">Approve Seller</button>
+    <button class="danger" onclick="rejectSeller('${u.id}')">Reject</button>
+   </div>
+  `).join(""):'<div class="empty">कोई Pending Seller Application नहीं है।</div>';
+
+  userBox.innerHTML=users.map(u=>`
+   <div class="list-item">
+    <b>${safe(u.name||"नाम नहीं")}</b>
+    <p>${safe(u.email||"")} | Role: ${safe(u.role||"")}</p>
+   </div>
+  `).join("");
+
+  const productSnap=await getDocs(collection(db,"products"));
+  const allProducts=productSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const pendingProducts=allProducts.filter(p=>p.status==="pending");
+
+  productBox.innerHTML=pendingProducts.length?pendingProducts.map(p=>`
+   <div class="list-item">
+    <b>${safe(p.name)}</b>
+    <p>${money(p.price)} | Category: ${safe(p.category)}</p>
+    <p>Seller ID: ${safe(p.sellerId)}</p>
+    <button class="green" onclick="approveProduct('${p.id}')">Approve Product</button>
+    <button class="danger" onclick="rejectProduct('${p.id}')">Reject Product</button>
+   </div>
+  `).join(""):'<div class="empty">कोई Pending Product नहीं है।</div>';
+
+ }catch(e){
+  sellerBox.textContent="Admin Data लोड नहीं हुआ: "+errorText(e);
+  productBox.textContent="Data लोड नहीं हुआ।";
+  userBox.textContent="Data लोड नहीं हुआ।";
+ }
+}
+
+window.approveSeller=async function(id){
+ if(!confirm("इस Seller को Approve करना है?"))return;
+ try{
+  await updateDoc(doc(db,"users",id),{role:"seller"});
+  alert("Seller Approved!");
+  await loadAdminData();
+ }catch(e){alert("Approval नहीं हुआ: "+errorText(e))}
+};
+
+window.rejectSeller=async function(id){
+ if(!confirm("इस Seller Application को Reject करना है?"))return;
+ try{
+  await updateDoc(doc(db,"users",id),{role:"seller_rejected"});
+  alert("Seller Application Reject कर दिया गया।");
+  await loadAdminData();
+ }catch(e){alert("Reject नहीं हुआ: "+errorText(e))}
+};
+
+window.approveProduct=async function(id){
+ if(!confirm("इस Product को Customer के लिए Active करना है?"))return;
+ try{
+  await updateDoc(doc(db,"products",id),{
+   status:"active",updatedAt:serverTimestamp()
+  });
+  alert("Product Approved! अब Customer को दिखाई देगा।");
+  await loadAdminData();
+ }catch(e){alert("Product Approval नहीं हुआ: "+errorText(e))}
+};
+
+window.rejectProduct=async function(id){
+ if(!confirm("इस Product को हटाना है?"))return;
+ try{
+  await deleteDoc(doc(db,"products",id));
+  alert("Product हटा दिया गया।");
+  await loadAdminData();
+ }catch(e){alert("Product हट नहीं पाया: "+errorText(e))}
+};
+
 window.resetPassword=async function(){
  const email=document.getElementById("loginEmail").value.trim()||auth.currentUser?.email;
  if(!email){alert("पहले Login Email लिखें।");return}
- try{await sendPasswordResetEmail(auth,email);alert("Password Reset Link Email पर भेज दिया गया है।")}
- catch(e){alert(errorText(e))}
+ try{
+  await sendPasswordResetEmail(auth,email);
+  alert("Password Reset Link Email पर भेज दिया गया है।");
+ }catch(e){alert(errorText(e))}
 };
+
 window.logoutUser=async function(){
  await signOut(auth);
  currentUserData=null;
