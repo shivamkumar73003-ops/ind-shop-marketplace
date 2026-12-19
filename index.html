@@ -1040,10 +1040,56 @@ onAuthStateChanged(auth,user=>{
  if(user)openDashboard(user);else showPage("welcome");
 });
 </script>
- <script>
+
+<script>
+let deferredInstallPrompt = null;
+
+const installButton = document.getElementById("installAppBtn");
+
+// PWA Install का विकल्प उपलब्ध होने पर बटन दिखाएँ
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.style.display = "inline-block";
+});
+
+// Install बटन दबाने पर
+window.installINDShop = async function () {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+
+    const result = await deferredInstallPrompt.userChoice;
+
+    if (result.outcome === "accepted") {
+      installButton.style.display = "none";
+    }
+
+    deferredInstallPrompt = null;
+    return;
+  }
+
+  // यदि ब्राउज़र ने Install Prompt उपलब्ध नहीं कराया
+  alert(
+    "IND SHOP इंस्टॉल करने के लिए Chrome के ऊपर ⋮ मेन्यू में जाएँ और 'Install app' या 'Add to Home screen' चुनें।"
+  );
+};
+
+// App इंस्टॉल होने के बाद
+window.addEventListener("appinstalled", () => {
+  installButton.style.display = "none";
+  deferredInstallPrompt = null;
+  alert("IND SHOP सफलतापूर्वक इंस्टॉल हो गया!");
+});
+
+// Service Worker Register करें
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js");
+  window.addEventListener("load", async () => {
+    try {
+      await navigator.serviceWorker.register("./service-worker.js");
+      console.log("IND SHOP Service Worker Registered");
+    } catch (error) {
+      console.error("Service Worker Error:", error);
+    }
   });
 }
 </script>
